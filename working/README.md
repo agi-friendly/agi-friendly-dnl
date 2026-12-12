@@ -34,7 +34,7 @@ The working bundle preserves source material until reusable knowledge is promote
 Use this section for work where the task itself changes this DNL repository.
 The output is usually a DNL-system, authoring, workflow, template, or DNL document change.
 
-- None by default.
+- [Brand DNL expansion](brand-dnl-expansion/README.md): direction agreed; implementation deferred (`not-ready`).
 
 ## Recurring Work (`recurring`)
 

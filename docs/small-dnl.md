@@ -36,13 +36,15 @@ Cloning is still fine if you want to study or fork the starter. For project inse
 
 ## Minimum Operating Surface
 
-These four pieces give the agent the DNL entrypoint, rules, tools, and scan configuration.
+These five pieces give the agent the DNL entrypoint, rules, tools, and scan configuration.
+Use the [copy checklist](upstream-updates.md#copying-into-an-existing-project) to preserve or retarget the starter's guide links and merge its ignore rules.
 
 ```text
 AGENTS.md
 dnl-config.toml
 DNL-system/
 .agents/skills/
+scripts/dnl/
 ```
 
 ### 1. `dnl-config.toml`
@@ -73,7 +75,7 @@ For pruning and customization rules, read the [DNL-system customization guide](d
 
 ### 3. `.agents/skills/`
 
-This folder gives the agent reusable tools.
+This folder routes the agent to reusable tools.
 
 The important starter skills are:
 
@@ -86,7 +88,11 @@ Tool-specific folders such as `.cursor/`, `.claude/`, or `.github/` can wrap the
 For adding, pruning, or wrapping skills, read the [Skills customization guide](skills.md).
 If your existing project already has another canonical skill folder, read the [Skill source migration guide](skill-source-migration.md) before copying this starter's `.agents/skills/`.
 
-### 4. `AGENTS.md`
+### 4. `scripts/dnl/`
+
+Keep the executable scripts, Python modules and command guides together. Use Python 3.11+ from the repository root.
+
+### 5. `AGENTS.md`
 
 This is the AI entrypoint.
 
@@ -113,6 +119,8 @@ your-project/
   DNL-system/
   .agents/
     skills/
+  scripts/
+    dnl/
   DNL/
     README.md
     maps/

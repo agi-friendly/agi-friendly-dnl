@@ -38,6 +38,7 @@ from dnl_config import (
     is_dnl_search_target,
     load_dnl_config,
     required_tags_for_path,
+    should_skip_dir,
 )
 from yaml_header import parse_dnl_header
 
@@ -145,19 +146,15 @@ def portal_doc(
     return any(part in portal_dir_set for part in p.split("/")[:-1])
 
 
-def should_skip_dir(dirpath: str, exclude: set[str]) -> bool:
-    parts = dirpath.replace("\\", "/").split("/")
-    return any(p in exclude for p in parts if p)
-
-
 def iter_md_files(root: str, include: List[str], exclude: List[str]) -> Iterable[str]:
     ex = set(exclude)
     for inc in include:
         start = os.path.join(root, inc)
         if not os.path.exists(start):
             continue
-        for dirpath, _, files in os.walk(start):
-            if should_skip_dir(dirpath, ex):
+        for dirpath, dirs, files in os.walk(start):
+            if should_skip_dir(os.path.relpath(dirpath, root), ex):
+                dirs.clear()
                 continue
             for fn in files:
                 if fn.endswith(".md"):
@@ -462,7 +459,7 @@ def main() -> int:
         "--exclude",
         nargs="*",
         default=None,
-        help="Directory names to exclude anywhere in the path.",
+        help="Directory names to exclude anywhere, or slash-separated directories relative to root.",
     )
     ap.add_argument(
         "--fail-on",
@@ -518,7 +515,8 @@ def main() -> int:
     for inc in args.include:
         p = os.path.join(root, inc)
         if os.path.isfile(p) and p.endswith(".md"):
-            md_files.append(p)
+            if not should_skip_dir(os.path.relpath(os.path.dirname(p), root), args.exclude):
+                md_files.append(p)
         else:
             md_files.extend(iter_md_files(root, [inc], args.exclude))
 

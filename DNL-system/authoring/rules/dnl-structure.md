@@ -38,6 +38,8 @@ scripts/dnl/                       # official portable DNL executables and guide
   dnl_util.py
   dnl_util.md
   dnl_util_core/
+  lint.py
+  lint.md
   qa.py
   qa.md
   query.py
@@ -86,6 +88,7 @@ The portable tooling boundary is:
 
 - `scripts/dnl/tree.py` with `scripts/dnl/tree.md`
 - `scripts/dnl/query.py` with `scripts/dnl/query.md`
+- `scripts/dnl/lint.py` with `scripts/dnl/lint.md` for optional review hints
 - `scripts/dnl/qa.py` with `scripts/dnl/qa.md`
 - `scripts/dnl/dnl_util.py` with `scripts/dnl/dnl_util.md`
 - shared maintenance internals in `scripts/dnl/dnl_config.py`,

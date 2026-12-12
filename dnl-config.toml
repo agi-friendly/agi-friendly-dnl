@@ -1,26 +1,29 @@
 [dnl]
 version = "0.1"
-name = "domain-navigation-layer"
+name = "agi-friendly-dnl"
 
 [scan]
-include = ["DNL-system", "DNL-example"]
+include = ["DNL-system", "DNL-example", "DNL-shared"]
 exclude = [".git", "CURRENT_WORKING", "working", ".working-archive", ".repo-history", "DNL-system/history"]
 
 [paths.internal]
 "dnl-root" = "."
 "DNL-system" = "DNL-system"
 "DNL-example" = "DNL-example"
+"DNL-shared" = "DNL-shared"
 
 [paths.external]
 
 
 [profiles]
 portal = [
+  "DNL-shared/README.md",
   "DNL-system/README.md",
   "DNL-example/README.md",
   "AGENTS.md",
 ]
 links = [
+  "DNL-shared",
   "DNL-example",
   "DNL-system",
   "AGENTS.md",

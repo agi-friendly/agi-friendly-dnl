@@ -7,6 +7,7 @@ paths:
   "@ai-local-context.md": "{@dnl-root}/DNL-system/ai/local-context/README.md"
   "@paths-md.md": "{@dnl-root}/DNL-system/ai/local-context/paths-md.md"
   "@current-user-md.md": "{@dnl-root}/DNL-system/ai/local-context/current-user-md.md"
+  "@agi-friendly.md": "{@DNL-shared}/README.md"
   "@dnl-example.md": "{@dnl-root}/DNL-example/README.md"
   "@skills-readme.md": "{@dnl-root}/.agents/skills/README.md"
   "@multi-agent-skill-guide.md": "{@dnl-root}/.agents/skills/multi-agent-skill-guide.md"
@@ -36,7 +37,7 @@ paths:
 ---
 
 # Before answering:
-- Treat this repository as a generic public Domain Navigation Layer project.
+- Treat this repository as the public AGI-Friendly workspace. For actual brand or product work, enter via `@agi-friendly.md` before searching project files. The generic starter example is not project policy.
 - Write public-facing documentation in English unless the user explicitly asks for another language.
 - Do not assume any private company or product vocabulary is still valid here.
 - Treat `README.md` and `docs/` as reader-facing public documentation. Load them when the task is about public explanation, onboarding, or README/docs content.

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import fnmatch
 import tomllib
+from collections.abc import Collection
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -155,6 +156,15 @@ def classify_path_variable(config: DnlConfig, name: str) -> PathVariableKind:
     if name in config.external_paths:
         return "external"
     return "unknown"
+
+
+def should_skip_dir(relative_dir: str, exclude: Collection[str]) -> bool:
+    """Match directory names anywhere and multi-part paths from the DNL root."""
+    parts = [p for p in relative_dir.replace("\\", "/").split("/") if p not in ("", ".")]
+    for depth, part in enumerate(parts, 1):
+        if part in exclude or "/".join(parts[:depth]) in exclude:
+            return True
+    return False
 
 
 def is_dnl_search_target(rel_path: str) -> bool:

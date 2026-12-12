@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,6 +15,52 @@ from dnl_util_core.commands.link import parse_document_links, should_process_mar
 
 
 class UpdateBoundariesTest(unittest.TestCase):
+    def test_scanners_exclude_only_the_named_history_subtree(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            # A matching ancestor outside the checkout must not hide the repository.
+            root = Path(tmp) / "working" / "workspace"
+            root.mkdir(parents=True)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            (root / "dnl-config.toml").write_text(
+                '[scan]\ninclude = ["system", "product"]\n'
+                'exclude = ["working", "system/history"]\n'
+                '[profiles]\nportal = ["system/history/old.md", "product/history/live.md"]\n',
+                encoding="utf-8",
+            )
+            for name in (
+                "system/history/old.md",
+                "system/history/deeper/old.md",
+                "product/working/old.md",
+                "system/history-next/live.md",
+                "product/history/live.md",
+            ):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(
+                    '---\nname: "Sample"\nstatus: "draft"\ntags: ["demo"]\npaths: {}\n---\n',
+                    encoding="utf-8",
+                )
+
+            def run(tool: str, *args: str) -> str:
+                return subprocess.check_output(
+                    [sys.executable, str(ROOT / "scripts" / "dnl" / tool), *args],
+                    cwd=root,
+                    text=True,
+                )
+
+            for kind in ("tag", "link"):
+                run("dnl_util.py", kind, "index", "build")
+                manifest = root / ".agents/skills/dnl-query" / f"{kind}-index/manifest.json"
+                self.assertEqual(json.loads(manifest.read_text(encoding="utf-8"))["documents"], 2)
+            self.assertCountEqual(
+                run("query.py", "docs", "--tag", "demo", "--format", "paths").splitlines(),
+                ["system/history-next/live.md", "product/history/live.md"],
+            )
+            for profile, count in (("full", 2), ("portal", 1)):
+                summary = run("qa.py", "--profile", profile, "--json-summary")
+                self.assertEqual(json.loads(summary)["files_checked"], count)
+            self.assertIn("Scanned 2 Markdown files", run("lint.py", "--root", "."))
+
     def test_configured_scan_and_qa_inputs_exist(self) -> None:
         # The scanners can silently skip a removed or renamed knowledge root.
         config = load_dnl_config(ROOT)

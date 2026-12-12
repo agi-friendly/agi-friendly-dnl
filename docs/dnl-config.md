@@ -135,13 +135,19 @@ Used by:
 - tag index build/check/update
 - link index build/check
 
-`exclude` is a list of directory names to ignore anywhere under the included paths.
+`exclude` accepts directory names and repository-relative directory paths.
+A name such as `working` matches at any depth. A path such as
+`DNL-system/history` matches only that subtree, leaving `products/history`
+and `DNL-system/history-next` searchable. Use forward slashes between
+components and omit leading and trailing slashes.
 
 Important details:
 
 - `include` can point to directories or Markdown files.
 - Missing include paths are skipped.
-- `exclude` matches directory names, not glob patterns.
+- Exclusions match whole directory components. Globs are unsupported.
+- QA profiles use the configured exclusions. When overriding the scan with `qa.py --include`, pass the desired `--exclude` list explicitly.
+- Scan exclusions affect navigation. Files in excluded folders can still be public in Git.
 - Hidden directories such as `.agents/` are not normal DNL search targets.
 - `SKILL.md` files are excluded by policy even when they appear under an included folder.
 - Root-level public docs such as `README.md` and `docs/` can stay outside `scan.include` if they are reader-facing docs rather than canonical DNL documents.

@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-from dnl_config import DnlConfig, is_dnl_search_target, load_dnl_config
+from dnl_config import DnlConfig, is_dnl_search_target, load_dnl_config, should_skip_dir
 from qa import has_tags_field
 from yaml_header import parse_dnl_header
 
@@ -354,8 +354,7 @@ def is_in_scan_sources(rel_path: str, sources: tuple[str, ...]) -> bool:
 
 
 def is_in_excluded_dir(rel_path: str, excluded_dirs: tuple[str, ...]) -> bool:
-    parts = rel_path.split("/")[:-1]
-    return any(part in excluded_dirs for part in parts)
+    return should_skip_dir(rel_path.rpartition("/")[0], excluded_dirs)
 
 
 def tag_filename(tag: str) -> str:

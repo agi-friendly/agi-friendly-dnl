@@ -8,8 +8,7 @@ import os
 import sys
 from pathlib import Path
 
-from dnl_config import DnlConfigError, is_dnl_search_target, load_dnl_config
-from qa import should_skip_dir
+from dnl_config import DnlConfigError, is_dnl_search_target, load_dnl_config, should_skip_dir
 from yaml_header import parse_dnl_header
 
 
@@ -24,11 +23,14 @@ def collect_files(root: Path, targets: list[str], exclude: set[str]) -> list[Pat
     files: set[Path] = set()
 
     def eligible(path: Path) -> bool:
+        if path.is_symlink():
+            return False
         relative = path.relative_to(root).as_posix()
+        is_dir = path.is_dir()
+        directory = relative if is_dir else relative.rpartition("/")[0]
         return (
-            not path.is_symlink()
-            and not (path.is_dir() and path.name.startswith(".") and path != root)
-            and not should_skip_dir(relative, exclude)
+            not (is_dir and path.name.startswith(".") and path != root)
+            and not should_skip_dir(directory, exclude)
             and is_dnl_search_target(relative)
         )
 

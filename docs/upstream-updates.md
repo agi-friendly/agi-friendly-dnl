@@ -48,15 +48,18 @@ Start in a disposable clone of the committed workspace. Use `git remote -v`
 to confirm that `origin` is the workspace and verify the starter URL before
 fetching. If `upstream` is absent, add it once with
 `git remote add upstream https://github.com/agi-friendly/domain-navigation-layer.git`.
-Choose a unique review branch. Check `git status --short --untracked-files=all`
-and start only from a clean checkout. Back up any ignored local work separately.
+Choose a unique review branch. Before running any tools in the clone, inspect
+`git status --short --untracked-files=all --ignored`. Keep any local context in
+the original checkout and back it up separately before an eventual rollout.
+An incoming tracked file can overwrite an ignored file at the same path even
+with `--no-overwrite-ignore`. Aborting a merge may then remove that file.
 
 ```sh
-git fetch upstream refs/heads/main
-before=$(git rev-parse HEAD)
-incoming=$(git rev-parse FETCH_HEAD)
-git merge-base --all "$before" "$incoming"
-git rev-list --left-right --count "$before...$incoming"
+git fetch upstream refs/heads/main &&
+  before=$(git rev-parse HEAD) &&
+  incoming=$(git rev-parse FETCH_HEAD) &&
+  git merge-base --all "$before" "$incoming" &&
+  git rev-list --left-right --count "$before...$incoming"
 ```
 
 Stop if the fetch fails or the merge base is ambiguous. With no
@@ -66,9 +69,20 @@ Compare `git diff --name-status "$before...$incoming"` and
 `git diff --name-status "$incoming...$before"` for file/directory collisions
 and same-name local additions before starting a merge.
 
+The following check stops on tracked edits, untracked files or ignored files.
+If it stops, use another fresh clone. Avoid cleaning the original workspace.
+
 ```sh
-git switch -c review/dnl-update &&
+(
+  set -e
+  changes=$(git status --porcelain --untracked-files=all --ignored)
+  if [ -n "$changes" ] || [ "$(git rev-parse HEAD)" != "$before" ]; then
+    echo "Stop and inspect the checkout before merging." >&2
+    exit 1
+  fi
+  git switch -c review/dnl-update
   git merge --no-ff --no-commit --no-overwrite-ignore "$incoming"
+)
 git status --short
 git ls-files -u
 git diff --cached --stat "$before"
@@ -112,7 +126,7 @@ Keep publication and promotion separate from the trial.
 
 ## Roll back
 
-- During a pending merge, run `git merge --abort` and verify the previous HEAD and working files.
+- During a pending merge, run `git merge --abort` and verify the previous HEAD and working files. Restore any local-only files from their separate backup.
 - After a trial commit, the original branch is still available. Leave the trial isolated.
 - To reverse an integrated merge with the workspace as first parent, review later edits
   and rehearse `git revert -m 1 <merge-sha>` on a clean branch. For an immediate

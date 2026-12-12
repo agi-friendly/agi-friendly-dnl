@@ -1,0 +1,19 @@
+# Expand the AGI-Friendly DNL as real work needs it
+
+- Recorded: 2026-12-13 KST
+- Type: dnl-internal
+- DNL Status: not-ready
+- Decision: Direction agreed; implementation deferred. This is a working note, not current policy.
+
+## Why
+
+Keep the existing [workspace entry point](../../DNL-shared/README.md), [product map](../../DNL-shared/products/map.md), and [first real route](../../DNL-shared/runbooks/website-product-status.md) useful as products grow. A fresh Codex session already followed the website route to the source and verification steps without prior conversation; that was a read-only trial, not a rollout of the proposed layout.
+
+## When we return to this
+
+- [ ] Add short brand rationale, team roles and decision boundaries, and a local-path guide under `DNL-shared/{brand,team,guides}/`. Keep the current entry point and routes working.
+- [ ] Map only the homepage first. Keep stable, relative repository paths and external logical tokens in tracked `dnl-config.toml`. Publish only an example without real path values if a template is useful. Put actual checkout paths in each machine's ignored `PATHS.md`. Do not put private source, internal links, or credentials in this public repository.
+- [ ] Try the route from fresh sessions on M1 and M5, including a separate worktree. The current CLI classifies external tokens but does not resolve them from `PATHS.md`. Confirm the target repository, branch or worktree, and path before changing any files; copying local context to a worktree does not prove it points to the right checkout.
+- [ ] Split into `products/DNL-product-*/` only when a product has enough decisions and design material to need its own entry point; DNL is the first candidate. Split website deployment and operations into `operations/DNL-homepage/` only when those procedures need a separate entry point. Update scan roots and QA profiles, regenerate indexes, and recheck old links when either split happens.
+
+Promote the reusable guidance only after the checkout test passes. Keep this note in `working/` until then; do not move folders, change tool behavior, or alter local path mappings just to register the plan.

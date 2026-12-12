@@ -58,6 +58,8 @@ The exact folders are yours. The route is the important part.
 
 ## Recommended Structure
 
+For a checkout that follows the starter's Git history, review [ownership and upstream updates](upstream-updates.md) before adapting shared files.
+
 Start with a small but explicit shape:
 
 ```text
@@ -67,6 +69,8 @@ workspace-dnl/
   PATHS.md
   dnl-config.toml
   DNL-system/
+  .agents/skills/
+  scripts/dnl/
   DNL-shared/
   products/
     DNL-product-platform/
@@ -95,6 +99,8 @@ workspace-dnl/
   PATHS.md
   dnl-config.toml
   DNL-system/
+  .agents/skills/
+  scripts/dnl/
   DNL-shared/
   products/
     DNL-product-platform/

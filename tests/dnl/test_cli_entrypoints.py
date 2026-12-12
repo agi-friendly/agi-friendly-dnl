@@ -15,7 +15,7 @@ class CanonicalCliEntrypointTest(unittest.TestCase):
         # Agents can invoke tools from another checkout, without skill shims
         # adding the canonical script directory to the import path for them.
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("tree.py", "query.py", "qa.py", "dnl_util.py"):
+            for name in ("tree.py", "query.py", "qa.py", "dnl_util.py", "lint.py"):
                 with self.subTest(script=name):
                     completed = subprocess.run(
                         [sys.executable, str(REPO_ROOT / "scripts" / "dnl" / name), "--help"],

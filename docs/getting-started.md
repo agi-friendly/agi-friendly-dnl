@@ -22,7 +22,7 @@ Read `DNL-example/` first if you want to see a tiny working route before adaptin
 
 For Small DNL, downloading a zip is often the easiest path because you are inserting DNL into an existing project repository.
 
-The minimum operating surface is:
+Start with these operating files and use the [copy checklist](upstream-updates.md#copying-into-an-existing-project) to preserve guide links and ignore rules.
 
 ```text
 AGENTS.md
@@ -52,7 +52,10 @@ For an umbrella setup, you might keep:
 README.md
 AGENTS.md
 PATHS.md
+dnl-config.toml
 DNL-system/
+.agents/skills/
+scripts/dnl/
 DNL-shared/
 products/
   DNL-product-platform/

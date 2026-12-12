@@ -26,4 +26,6 @@ Start with the root [README](../README.md), then choose the page that matches yo
 
 ## Maintain This Repository
 
+- [Ownership and upstream updates](upstream-updates.md) covers copying, merging, checking local routes and rolling back.
+
 If you are changing the DNL system itself, read [DNL-system](../DNL-system/README.md) and [AGENTS.md](../AGENTS.md) next.

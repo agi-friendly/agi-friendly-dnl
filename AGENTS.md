@@ -15,6 +15,8 @@ paths:
   "@dnl-tree-tool.md": "{@dnl-root}/scripts/dnl/tree.md"
   "@dnl-qa-tool.md": "{@dnl-root}/scripts/dnl/qa.md"
   "@dnl-util-tool.md": "{@dnl-root}/scripts/dnl/dnl_util.md"
+  "@public-boundaries.md": "{@dnl-root}/DNL-system/boundaries/forbidden-actions.md"
+  "@upstream-updates.md": "{@dnl-root}/docs/upstream-updates.md"
 ---
 
 # Before answering:
@@ -28,6 +30,8 @@ paths:
 - Use `@dnl-tooling.md` as the portal for the official tree, query, QA, and maintenance executables under `scripts/dnl`.
 - Generated tag/link indexes and QA reports remain ignored runtime artifacts under `.agents/skills`; runtime state does not define source ownership.
 - If indexes are missing or stale, rebuild them with `scripts/dnl/dnl_util.py`; do not commit generated index files.
+- Before recording or sharing material in a public repository, apply `@public-boundaries.md`, including on draft branches.
+- For starter updates, check ownership and rehearse the merge using `@upstream-updates.md`.
 
 ---
 

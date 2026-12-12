@@ -46,7 +46,7 @@ For one existing project repository, start small.
 
 1. Read the working example in `DNL-example/`.
 2. Download this repository as a zip or copy only the pieces you need.
-3. Copy the minimum operating surface into your target repo:
+3. Merge the operating files into your target repo. Follow the [copy checklist](docs/upstream-updates.md#copying-into-an-existing-project) for the additional guide links and ignore rules these files depend on.
 
 ```text
 AGENTS.md
@@ -281,3 +281,4 @@ If you are an automated agent, read `AGENTS.md` before making changes.
 - [Skills customization guide](docs/skills.md)
 - [Skill source migration guide](docs/skill-source-migration.md)
 - [Repository layout](docs/repository-layout.md)
+- [Ownership and upstream updates](docs/upstream-updates.md)

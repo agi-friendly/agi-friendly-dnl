@@ -9,6 +9,12 @@ Domain Navigation Layer (DNL) is a lightweight, filesystem-native context layer 
 
 DNL is not a required folder hierarchy. It is a way to connect Markdown so an AI agent can move through your knowledge one useful step at a time.
 
+## Try a real question
+
+> If Hankan skips a URL or a line already in Korean when translating to Korean, does it also disappear from the recognized text you can copy?
+
+[Follow the Hankan route](docs/hankan-ocr-route.md) to find the answer in a public project. No clone, install, account, or AI session needed; just follow the links in your browser.
+
 ## Who This Is For
 
 DNL is for people who use AI agents on real projects and keep watching the agent lose time on orientation.
@@ -42,7 +48,7 @@ It is designed for AI-first context loading, but it stays useful for humans beca
 
 ## Quick Start
 
-For one existing project repository, start small.
+Tried the [browser walkthrough](docs/hankan-ocr-route.md)? Use the fictional login example below as a template for your own project. Start with one question you actually ask.
 
 1. Read the working example in `DNL-example/`.
 2. Download this repository as a zip or copy only the pieces you need.

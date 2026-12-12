@@ -1,4 +1,17 @@
-# Domain Navigation Layer
+# AGI-Friendly DNL
+
+This is [AGI-Friendly](https://agi-friendly.com/)'s working knowledge map, built on the [public DNL starter](https://github.com/agi-friendly/domain-navigation-layer). It keeps the context behind decisions visible without publishing private source.
+
+- [Start here: brand and team](DNL-shared/README.md)
+- [Explore the product map](DNL-shared/products/map.md)
+- [Follow a real task: update a product’s website status](DNL-shared/runbooks/website-product-status.md)
+- [AI entry point](AGENTS.md)
+
+The rest of this README describes the shared DNL starter. Its login example is fictional.
+
+---
+
+## About the Domain Navigation Layer starter
 
 AI-first navigation for connected Markdown knowledge.
 

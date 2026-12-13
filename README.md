@@ -4,6 +4,7 @@ This is [AGI-Friendly](https://agi-friendly.com/)'s working knowledge map, built
 
 - [Start here: brand and team](DNL-shared/README.md)
 - [Explore the product map](DNL-shared/products/map.md)
+- [Why does the site feature DNL and list three other products?](DNL-shared/products/catalogue-decisions.md)
 - [Follow a real task: update a product’s website status](DNL-shared/runbooks/website-product-status.md)
 - [AI entry point](AGENTS.md)
 

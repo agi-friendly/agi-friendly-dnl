@@ -9,6 +9,7 @@ paths:
   "@auth.md": "{@DNL-example}/domains/auth.md"
   "@login-callback.md": "{@DNL-example}/runbooks/login-callback.md"
   "@code-map.md": "{@DNL-example}/maps/code-map.md"
+  "@csv-column.md": "{@DNL-example}/decisions/csv-column.md"
 ---
 
 # DNL example project
@@ -36,6 +37,11 @@ Follow:
 - `@auth.md`: explains the auth domain in project language
 - `@login-callback.md`: lists the evidence to collect before editing code
 - `@code-map.md`: points to likely source entrypoints
+
+## A decision to check before editing
+
+Can we remove an empty column from the order export? Read `@csv-column.md`
+to see what the receiving system would import and when the format can change.
 
 ## Adapting this example
 

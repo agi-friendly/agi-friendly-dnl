@@ -15,6 +15,11 @@ DNL is not a required folder hierarchy. It is a way to connect Markdown so an AI
 
 [Follow the Hankan route](docs/hankan-ocr-route.md) to find the answer in a public project. No clone, install, account, or AI session needed; just follow the links in your browser.
 
+## Would you remove an empty CSV column?
+
+An exporter always writes two commas in a row. A cleanup looks harmless.
+[See which value the importer reads](DNL-example/decisions/csv-column.md) and decide whether to ship the change. This fictional example works entirely in your browser.
+
 ## Who This Is For
 
 DNL is for people who use AI agents on real projects and keep watching the agent lose time on orientation.

@@ -71,7 +71,7 @@ Summary:
 
 Use it when:
 
-- the reusable parts have been promoted into DNL
+- the reusable parts have been promoted or the owner approved no-change closure
 - active routes no longer treat the bundle as current truth
 - the raw material still has reference value
 

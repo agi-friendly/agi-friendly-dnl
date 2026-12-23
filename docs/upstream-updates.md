@@ -13,6 +13,7 @@ or a repository with no common ancestor.
 | `DNL-system/` | Take shared AI, authoring, workflow, template and boundary rules together. Keep product facts in local routes. Review any local rule exceptions. |
 | `scripts/dnl/`, `tests/dnl/`, `tests/__init__.py` | Update the CLIs, guides, config and YAML parsers, command modules, requirements and tests together. The tooling tests also read the skill guides, structure rule, config and `docs/skill-source-migration.md`. |
 | `.agents/skills/{dnl-builder,dnl-query,tree}/`, skill catalog and multi-agent guide | Update the starter instructions with the scripts they call. Merge catalog edits and retain additional local skills. |
+| `.agents/automations/working-review/README.md` | Keep the manual report instructions with the workflow portal or retarget its link. No scheduler is installed. |
 | `.claude/skills/`, `.cursor/rules/`, `.github/copilot-instructions.md` | Optional adapters. Retain local tool policy and check that installed wrappers still reach the canonical skills or root instructions. |
 | `AGENTS.md`, `dnl-config.toml` | Merge by field. Retain local instructions, names, routes, tokens, scan limits, profiles and tag requirements. Check new upstream defaults and tooling paths. |
 | `README.md`, `docs/`, `LICENSE` | Keep the workspace introduction and local docs. Review incoming guide links and license changes separately. Preserve applicable notices. |
@@ -29,7 +30,7 @@ to every branch and public fork, including working notes and archives.
 
 ## Copying into an existing project
 
-1. Copy `DNL-system/`, the starter skills in `.agents/skills/` and `scripts/dnl/`.
+1. Copy `DNL-system/`, the manual review guide in `.agents/automations/working-review/`, the starter skills in `.agents/skills/` and `scripts/dnl/`.
    Merge `AGENTS.md`, `dnl-config.toml` and the starter ignore rules into existing files.
    Preserve the ignore files inside the query skill and any local scratch folder.
 2. For unchanged routes, keep `docs/`, `.repo-history/GUIDE.md` and `DNL-example/`.

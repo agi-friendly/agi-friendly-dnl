@@ -41,7 +41,7 @@ The output is usually a DNL-system, authoring, workflow, template, or DNL docume
 Use this section for work that repeats over time.
 Recurring bundles review source changes in batches, promote useful findings, record the cursor, and then return to `not-ready` for the next run.
 
-- None by default.
+- [Hankan catalogue review](hankan-catalogue-review/README.md) — manual pilot (`not-ready`).
 
 Each bundle can choose its own substructure.
 Keep the first README short enough that another person or agent can understand the work quickly.
@@ -69,10 +69,11 @@ Use only these minimal promotion signals:
 | `ready` | Review as a DNL promotion candidate. |
 | `promoting` | Someone is currently promoting it into DNL. |
 | `promoted` | DNL promotion and route rewiring are complete. |
+| `closed-no-change` | Full review and approved closure with no canonical changes needed or applied. |
 
 For `recurring`, `DNL Status` describes the current batch.
-After a normal recurring batch, record the cursor and batch log, then return the bundle to `not-ready`.
-Use `promoted` only when the recurring mission itself has retired.
+After an approved, completed recurring batch, record the cursor and batch log, then return the bundle to `not-ready`.
+Reserve both terminal outcomes for mission retirement. A report alone changes no status or cursor.
 
 `archived` is not a status value.
 If a raw bundle has moved to `.working-archive/`, it is archived by location.

@@ -1,6 +1,6 @@
 # Example Route
 
-This page explains the route implemented in `DNL-example/`.
+This page explains the fictional starter route in `DNL-example/`. Its example source paths are illustrative. To trace real code first, try [the Hankan route](hankan-ocr-route.md).
 
 The smallest useful DNL move is:
 

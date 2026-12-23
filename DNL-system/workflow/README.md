@@ -6,6 +6,7 @@ description:
   - "This document is the source-of-truth portal for the working, DNL promotion, archive, and history lifecycle."
   - "Agents use it before promoting working material into canonical DNL or moving raw work bundles out of active paths."
 paths:
+  "@working-review.md": "{@dnl-root}/.agents/automations/working-review/README.md"
   "@concepts.md": "{@DNL-system}/workflow/concepts.md"
   "@working-authoring-rule.md": "{@DNL-system}/workflow/working-authoring-rule.md"
   "@working-to-dnl.md": "{@DNL-system}/workflow/working-to-dnl.md"
@@ -34,6 +35,7 @@ The core idea is to separate active work, promoted knowledge, archived raw bundl
 
 - Definitions and roles: `@concepts.md`
 - Rules for writing working bundles: `@working-authoring-rule.md`
+- Review individual claims manually and return a report only: `@working-review.md`
 - Promote repeatable material into DNL: `@working-to-dnl.md`
 - Move raw bundles into archive storage: `@working-to-archive.md`
 - Record repository-level history: `@repo-history-guide.md`
@@ -54,8 +56,8 @@ The core idea is to separate active work, promoted knowledge, archived raw bundl
 
 ```text
 working/
-  -> promote reusable knowledge into DNL
-  -> move completed raw bundles into .working-archive/
+  -> review claims and promote reusable knowledge or document no-change closure
+  -> with separate approval, move completed raw bundles into .working-archive/
   -> keep repository history as a separate narrative when the event matters
 ```
 

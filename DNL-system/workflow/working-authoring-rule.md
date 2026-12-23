@@ -167,6 +167,12 @@ Recurring bundle READMEs should also include:
 - Cursor: the last reviewed source position, commit, timestamp, issue number, or other stable checkpoint
 - Batch log: run date, reviewed range, promoted results, deferred results, and next cursor
 
+## Mixed readiness in domain work
+
+For one explicitly approved claim, follow the reservation and evidence
+steps in `@working-to-dnl.md`. Keep the open bundle status unchanged.
+This does not skip the handoff for whole-bundle promotion.
+
 ## Skipping `ready`
 
 `ready` means "another promoter can take over."

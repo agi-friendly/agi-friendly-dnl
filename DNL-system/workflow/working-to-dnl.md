@@ -45,9 +45,34 @@ If required inputs cannot be read, defer the review without inferring a decision
 Reviewing, applying selected changes, closing the bundle and moving it to
 archive each require authorization for that scope. Never infer one from another.
 
-## Quick checklist for agents
+## Apply one approved claim from an open domain-work bundle
 
-If a task mentions `working-to-dnl`, promotion, absorption, or turning working material into maintained DNL:
+For mixed readiness, leave the bundle at `not-ready` (or its existing `ready`)
+throughout. This path applies only to a named `PROMOTE` claim, never to the
+whole bundle. A report alone grants no editing rights.
+
+1. Require explicit owner approval for the claim, exact target sections,
+   necessary route edits and recording the work. Recheck the current code,
+   evidence and target at named revisions. Stop on drift, missing proof or
+   any dependency on unresolved claims.
+2. Check for concurrent work on the bundle and targets. Before editing,
+   reserve the claim and target in shared Promotion Notes with the editor,
+   approval scope, evidence, revisions and starting status. Confirm the
+   reservation is visible and uncontested. If coordination is unavailable
+   or work overlaps, stop. Bundle promoters must honor the same reservation.
+3. Apply only that change under bundle promotion steps 2–6 below. Follow the draft rule,
+   never grant `active`, and stop if the required edits exceed approval.
+   Record the applied revision, route and QA results or interruption,
+   unresolved work and release of the reservation. Leave interrupted edits
+   visible for reconciliation before resuming.
+
+End here. Keep all other claims and the bundle status unchanged. An applied
+change counts for the lifetime of the bundle and rules out `closed-no-change`.
+Any later whole-bundle promotion or closure requires a separate decision.
+
+## Quick checklist for bundle promotion
+
+Use this checklist for the whole bundle or a recurring batch. For a single approved domain-work claim, use the procedure above.
 
 1. Read `@workflow-root.md` and this document together with authoring rules.
 2. Treat `working/` as source material, not current truth.
@@ -62,7 +87,7 @@ If a task mentions `working-to-dnl`, promotion, absorption, or turning working m
 
 If the task is only creating, registering, or editing a working bundle, use `@working-authoring-rule.md` instead of this promotion checklist.
 
-## When to promote
+## When to promote a bundle
 
 Treat a working bundle as a DNL promotion candidate when:
 
@@ -72,7 +97,7 @@ Treat a working bundle as a DNL promotion candidate when:
 4. it can become a rule, guide, portal, map, glossary entry, or runbook
 5. it is worth maintaining as current knowledge
 
-## When not to promote yet
+## When not to promote a bundle yet
 
 Do not promote when:
 
@@ -83,11 +108,12 @@ Do not promote when:
 - another worker already has the bundle in `promoting`
 - the current source or current docs have not been checked
 
-## Promotion process
+## Bundle promotion process
 
 ### 1. Check and lock the status
 
-- If status is `not-ready`, stop before editing. Only an explicitly authorized immediate start under `@working-authoring-rule.md` may skip `ready` and enter `promoting` directly.
+- Check Promotion Notes for reservations or interrupted edits. Resolve conflicts before proceeding.
+- If status is `not-ready`, stop bundle promotion. Only an explicitly authorized immediate start under `@working-authoring-rule.md` may skip `ready` and enter `promoting` directly.
 - With approval, change `ready` to `promoting` before editing canonical DNL.
 - If status is already `promoting`, identify the current promoter.
 - If status is `promoted` or `closed-no-change`, do not promote again. Check only for missing routes or stale references.
@@ -209,7 +235,7 @@ A good promotion means:
 - old working paths are not presented as current truth
 - the raw bundle can be archived without breaking active navigation
 
-## Checklist
+## Bundle promotion checklist
 
 - Was the handoff or permitted immediate start confirmed?
 - Was it marked `promoting` while promotion was active?

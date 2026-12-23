@@ -41,7 +41,7 @@ The output is usually a DNL-system, authoring, workflow, template, or DNL docume
 Use this section for work that repeats over time.
 Recurring bundles review source changes in batches, promote useful findings, record the cursor, and then return to `not-ready` for the next run.
 
-- None by default.
+- [Hankan catalogue review](hankan-catalogue-review/README.md) — manual pilot (`not-ready`).
 
 Each bundle can choose its own substructure.
 Keep the first README short enough that another person or agent can understand the work quickly.

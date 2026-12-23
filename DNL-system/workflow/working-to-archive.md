@@ -4,7 +4,7 @@ status: "draft"
 tags: ["guide-dnl", "workflow-dnl"]
 description:
   - "This document explains when a working bundle can move out of active paths and into raw archive storage."
-  - "Use it after DNL promotion and route rewiring are complete."
+  - "Use it after approved bundle completion and route checks."
 paths:
   "@workflow-root.md": "{@DNL-system}/workflow/README.md"
   "@concepts.md": "{@DNL-system}/workflow/concepts.md"
@@ -30,12 +30,12 @@ Move completed raw bundles into archive to:
 
 ## When to archive
 
-Archive a working bundle when all of these are true:
+Require separate approval for the move and check all of the following:
 
-1. reusable content has been promoted into DNL
+1. promotion is complete or a documented no-change decision meets `@working-to-dnl.md`
 2. active routes no longer treat the bundle as canonical or current truth
 3. the bundle is no longer active
-4. the bundle README has `DNL Status: promoted`
+4. the bundle README records `promoted` or `closed-no-change` as its DNL Status
 5. the raw material has reference value
 
 ## When not to archive yet
@@ -49,7 +49,7 @@ Do not archive when:
 - the bundle should be deleted instead of preserved
 - the bundle has `Type: recurring` and the recurring mission is still active
   - a completed batch is not a completed mission
-  - archive only after mission retirement is represented by `DNL Status: promoted`
+  - confirm mission retirement before either terminal outcome
 
 ## After archive movement
 
@@ -90,9 +90,9 @@ Do not use archive as the explanation of why a repository changed.
 
 ## Move checklist
 
-- Is the canonical DNL already written?
+- Is the canonical DNL complete or is no change required?
 - Are active routes rewired away from the raw bundle?
-- Is the bundle status `promoted`?
+- Is the terminal status justified by the review?
 - Does the archive location clearly signal reference-only material?
 - Is the bundle removed from the active part of `working/README.md`?
 - Is a history note needed for the decision or structure change?

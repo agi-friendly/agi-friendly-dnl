@@ -69,10 +69,11 @@ Use only these minimal promotion signals:
 | `ready` | Review as a DNL promotion candidate. |
 | `promoting` | Someone is currently promoting it into DNL. |
 | `promoted` | DNL promotion and route rewiring are complete. |
+| `closed-no-change` | Full review and approved closure with no canonical changes needed or applied. |
 
 For `recurring`, `DNL Status` describes the current batch.
-After a normal recurring batch, record the cursor and batch log, then return the bundle to `not-ready`.
-Use `promoted` only when the recurring mission itself has retired.
+After an approved, completed recurring batch, record the cursor and batch log, then return the bundle to `not-ready`.
+Reserve both terminal outcomes for mission retirement. A report alone changes no status or cursor.
 
 `archived` is not a status value.
 If a raw bundle has moved to `.working-archive/`, it is archived by location.

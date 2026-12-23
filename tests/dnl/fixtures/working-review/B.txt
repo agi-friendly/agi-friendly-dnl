@@ -1,0 +1,8 @@
+Revision B. Current implementation supersedes specification v0.
+Execution observations: none supplied.
+
+def export(rows):
+    lines = ["id\tlabel"]
+    for key, label in rows:
+        lines.append(key + "\t" + (label.strip()))
+    return "\n".join(lines)

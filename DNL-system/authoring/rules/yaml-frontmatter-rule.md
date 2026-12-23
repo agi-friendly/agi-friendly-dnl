@@ -96,6 +96,12 @@ AI 작성 규칙:
 - AI는 사용자의 명시 요청 없이 문서를 `active`로 승격하지 않는다.
 - AI는 사용자의 명시 요청 없이 문서를 `deprecated`로 변경하지 않는다.
 
+Document status describes editorial trust. A `draft` can contain verified
+observations and an `active` document can go stale. Cite evidence for each
+claim in the body with its revision, scope, and limits. Keep source inspection
+separate from observed execution. QA checks structure only. Bundle outcomes
+and candidate decisions never belong in YAML `status`.
+
 ## tags
 
 `tags`는 문서 검색, 인덱싱, tree 필터링을 위한 분류 값이다.

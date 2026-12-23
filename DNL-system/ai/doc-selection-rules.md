@@ -42,6 +42,7 @@ When the prompt includes any of these signals, read workflow before opening lowe
 
 - `workflow`
 - `working`
+- `working review` (follow the manual review route in the workflow portal)
 - `create working bundle`
 - `register working item`
 - `archive`

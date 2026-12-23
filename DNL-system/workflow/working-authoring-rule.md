@@ -99,6 +99,15 @@ Allowed values:
 | `ready` | Review this bundle as a DNL promotion candidate. |
 | `promoting` | Someone is currently promoting it into DNL. |
 | `promoted` | Required DNL promotion and route rewiring are complete. |
+| `closed-no-change` | The owner approved closure after full review with no canonical changes needed or applied. |
+
+Use `closed-no-change` only under the completion rules in `@working-to-dnl.md`.
+Record the reviewed revision, decisions with reasons and evidence, and approval
+in Promotion Notes or the final batch log. Keep the existing Type and status
+values on older bundles, including previously retired `promoted` missions.
+No backfill is required. Update any local status
+allowlist before opting in. Readers that do not recognize a status must stop
+for review and leave the bundle in place.
 
 Do not use `archived` as a status.
 Once a bundle moves to `.working-archive/`, its archived state is represented by location.
@@ -113,7 +122,7 @@ Once a bundle moves to `.working-archive/`, its archived state is represented by
 | `dnl-internal` | The work itself changes this DNL repository. The implementation output is already a DNL-system or DNL document change. |
 | `recurring` | The bundle repeats over time, usually by reviewing source changes in batches and promoting useful findings into DNL. |
 
-Status flow by Type:
+Typical promotion paths by Type (archive always needs separate approval):
 
 ```text
 domain-work:   not-ready -> ready -> promoting -> promoted -> archive
@@ -130,6 +139,7 @@ For `dnl-internal`, `DNL Status` tracks whether the planned DNL change itself is
 - `ready`: the plan is ready for someone else to execute
 - `promoting`: canonical DNL files are being edited
 - `promoted`: the planned DNL change is applied and no active route treats the bundle as unfinished source material
+- `closed-no-change`: full review confirmed no change was needed or applied and the owner approved closure
 
 `ready` can be skipped when the same person or agent moves directly from planning to implementation.
 Use `ready` when another worker should take over.
@@ -141,18 +151,27 @@ For `recurring`, `DNL Status` describes the current batch, not the whole mission
 - `not-ready`: waiting for the next run, or collecting and reviewing the current batch
 - `ready`: the current batch has promotion candidates and is ready for handoff
 - `promoting`: the current batch is being promoted into canonical DNL
-- `promoted`: the recurring mission itself has retired; no future run is expected
+- `promoted`: the mission retired after applying canonical changes
+- `closed-no-change`: the mission retired without needing or applying any canonical changes
 
 Do not leave a recurring bundle as `promoted` after an ordinary batch.
-After each batch, record the cursor and batch log, then return the bundle to `not-ready`.
+After an approved, completed batch, record the cursor and batch log together,
+then return the bundle to `not-ready`. A report only proposes this entry.
+Keep open decisions in the log even when the cursor advances.
 
-WHY: If ordinary recurring batches use `promoted`, archive rules may incorrectly treat a live recurring mission as finished. Reserving `promoted` for mission retirement keeps the existing archive rule meaningful.
+WHY: If ordinary recurring batches use `promoted`, archive rules may incorrectly treat a live recurring mission as finished. Both terminal statuses require explicit mission retirement.
 
 Recurring bundle READMEs should also include:
 
 - Mission: what is being reviewed repeatedly
 - Cursor: the last reviewed source position, commit, timestamp, issue number, or other stable checkpoint
 - Batch log: run date, reviewed range, promoted results, deferred results, and next cursor
+
+## Mixed readiness in domain work
+
+For one explicitly approved claim, follow the reservation and evidence
+steps in `@working-to-dnl.md`. Keep the open bundle status unchanged.
+This does not skip the handoff for whole-bundle promotion.
 
 ## Skipping `ready`
 
@@ -210,7 +229,7 @@ archive  -> move completed raw bundles to .working-archive/    (@working-to-arch
 
 - Does the bundle have `working/{working-name}/README.md`?
 - Is the bundle Type clear, especially for `dnl-internal` or `recurring`?
-- Is the `DNL Status` one of `not-ready`, `ready`, `promoting`, or `promoted`?
+- Is the `DNL Status` one of `not-ready`, `ready`, `promoting`, `promoted`, or `closed-no-change`?
 - If the bundle is recurring, does the README include mission, cursor, and batch log fields?
 - Can another human or agent understand why the bundle exists?
 - Is the bundle structured enough to promote later without reading every raw note?

@@ -14,6 +14,8 @@ Start with the root [README](../README.md), then choose the page that matches yo
 
 ## Start Using DNL
 
+- [Keep or remove an empty CSV column?](../DNL-example/decisions/csv-column.md) Trace a fictional cleanup to the decision that protects another team's importer.
+
 - [Getting started](getting-started.md): choose a starting shape and make your first useful route.
 - [Example Route](example-route.md): see the smallest useful path from agent entrypoint to source pointer.
 - [dnl-config.toml guide](dnl-config.md): configure the DNL tooling scan surface, path tokens, profiles, and required tags.

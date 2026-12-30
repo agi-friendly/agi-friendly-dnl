@@ -8,6 +8,7 @@ paths:
   "@paths-json.md": "{@dnl-root}/DNL-system/ai/local-context/paths-json.md"
   "@current-user-md.md": "{@dnl-root}/DNL-system/ai/local-context/current-user-md.md"
   "@agi-friendly.md": "{@DNL-agi-friendly}/README.md"
+  "@contributing.md": "{@DNL-agi-friendly}/contributing/README.md"
   "@products.md": "{@DNL-agi-friendly}/products/README.md"
   "@dnl-example.md": "{@dnl-root}/DNL-example/README.md"
   "@skills-readme.md": "{@dnl-root}/.agents/skills/README.md"
@@ -37,8 +38,9 @@ paths:
 
 ---
 
-# Before answering:
+## AGI-Friendly workspace routes
 - Treat this repository as the public AGI-Friendly workspace. For actual brand or product work, enter via `@agi-friendly.md` or `@products.md` before searching project files. The generic starter example is not project policy.
+- Before editing a product repository, follow `@contributing.md`, the relevant product and project routes and the selected checkout’s instructions. If the required DNL is unavailable, limit work to read-only analysis and request access before editing.
 - Write public-facing documentation in English unless the user explicitly asks for another language.
 - Do not assume any private company or product vocabulary is still valid here.
 - Treat `README.md` and `docs/` as reader-facing public documentation. Load them when the task is about public explanation, onboarding, or README/docs content.

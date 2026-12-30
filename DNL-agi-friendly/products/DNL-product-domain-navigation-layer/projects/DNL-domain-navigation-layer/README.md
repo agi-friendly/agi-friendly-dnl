@@ -5,23 +5,24 @@ tags: ["portal-dnl", "dnl", "source"]
 paths:
   "@product.md": "{@DNL-product-domain-navigation-layer}/README.md"
   "@system.md": "{@DNL-system}/README.md"
+  "@contributing.md": "{@DNL-agi-friendly}/contributing/README.md"
   "@source-repo": "{@domain-navigation-layer}"
 ---
 
 # Domain Navigation Layer source project
 
-Confirmed public repository: [domain-navigation-layer][source]. At
-[revision 55056a2][source], the starter includes a system portal
-(DNL-system/README.md), fictional example (DNL-example/README.md),
-reader-facing docs, a configurable scan and path schema
-(dnl-config.toml), and portable tooling (scripts/dnl/README.md).
+Use `@contributing.md` and the selected `@source-repo/AGENTS.md` for
+changes to the public starter. This workspace integrated the local
+starter branch at `0b58e0fc27e16b9197f020496e22cfef6de76b09`, based on
+`55056a2cf992e5d536519cbfc6dcd647e4d6234a`. Check the selected revision
+before editing. Integration here makes no claim about publication.
 
-Use the explicit local source binding `@source-repo` for code inspection.
-The source tooling owns its implementation and tests (scripts/dnl,
-tests/dnl). The local workspace's shared DNL rules are reached through
-`@system.md`. They remain distinct from workspace-specific knowledge.
+| Question | Starter source route |
+| --- | --- |
+| Why keep an empty column? | `@source-repo/DNL-example/decisions/csv-column.md` illustrates the decision and check. |
+| Why did the agent open the wrong layer? | Replay the question against `@source-repo/DNL-system/ai/doc-selection-rules.md`, then check local entry overrides. |
+| What does a source token select? | Follow `@source-repo/dnl-config.toml` and `@source-repo/scripts/dnl/paths.md` to `@source-repo/scripts/dnl/repository_identity.py` and `@source-repo/tests/dnl/test_local_paths.py`. |
+| How do I verify a starter change? | From the source root, run `python3 -m unittest discover -s tests/dnl`. Follow `@source-repo/docs/upstream-updates.md` for index, QA and integration checks. Recheck a real route in the consuming workspace. |
 
-For product intent return to `@product.md`. The source anchor is a
-navigation reference, not a claim of new runtime tests or release status.
-
-[source]: https://github.com/agi-friendly/domain-navigation-layer/tree/55056a2cf992e5d536519cbfc6dcd647e4d6234a
+For rules installed in this workspace use `@system.md`. For the product
+purpose return to `@product.md`.

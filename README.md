@@ -4,6 +4,7 @@ This is [AGI-Friendly](https://agi-friendly.com/)'s working knowledge map, built
 
 - [Start here: organization and team](DNL-agi-friendly/README.md)
 - [Explore the product map](DNL-agi-friendly/products/README.md)
+- [Contribute to a project](DNL-agi-friendly/contributing/README.md) · [Where decisions and evidence belong](DNL-agi-friendly/contributing/knowledge-ownership.md)
 - [Why does the site feature DNL and list three other products?](DNL-agi-friendly/products/catalogue-decisions.md)
 - [Follow a real task: update a product’s website status](DNL-agi-friendly/operations/DNL-homepage/website-product-status.md)
 - [AI entry point](AGENTS.md)

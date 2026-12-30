@@ -10,16 +10,17 @@ paths:
 
 # DNL navigation model
 
-A Domain Navigation Layer gives agents a route to the knowledge behind the
-task: from an entry point to relevant domain and project context, with
-reasoning and references kept discoverable. It does not replace source
-verification. Shared logical paths and machine-local bindings have separate
-roles; one person's local filesystem is not the public source of truth.
-Working material and canonical knowledge have separate lifecycle rules.
+An exporter writes an empty column. The source shows how it does so.
+The missing context is that a downstream importer reads the next value
+by position. A contributor who knows that reason can plan a change,
+identify the affected consumer and specify a regression check before
+touching code. See the fictional CSV decision via `@project.md`.
 
-This is the product purpose, not a duplicate or override of the portable
-DNL system. For exact current workflow and authoring rules in this
-workspace see `@system.md`. For portable implementation and examples
-see `@project.md`. Return to `@product.md`.
+DNL connects the decision and its exceptions to the component, source
+and check. Keep working notes available for review. Preserve reusable
+knowledge at its owner so future work does not depend on reading old
+conversations. A documented plan still needs verification at the
+selected revision.
 
-Public baseline: [DNL starter revision 55056a2](https://github.com/agi-friendly/domain-navigation-layer/tree/55056a2cf992e5d536519cbfc6dcd647e4d6234a).
+Use `@system.md` for this workspace's operating rules and `@project.md`
+for the starter implementation. Return to `@product.md`.

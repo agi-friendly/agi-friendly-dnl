@@ -13,8 +13,8 @@ paths:
 # Hankan source project
 
 - Expected capture and translation behavior starts at `@product.md`.
-- Missing OCR text after a translation failure? Follow `@screen-map.md`
-  from recognition to **Copy source**.
+- Missing a URL or original text after a translation failure? Follow
+  `@screen-map.md` from recognition to **Copy source**.
 - Use `@build-test.md` for the mixed-language fixture, automated checks
   and manual verification.
 

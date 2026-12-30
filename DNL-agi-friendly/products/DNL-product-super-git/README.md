@@ -15,10 +15,14 @@ paths:
 Make common Git work fast, discoverable and safe for people, while
 supporting agent collaboration without requiring an AI account.
 
-- Product concepts, decisions and user-facing boundaries: `@product-model.md`.
-- Branch selection, Combined HEADs and comparing an edit with its revert are explained in `@log-selection.md`.
-- Earlier CLI and desktop design reasons (historical): `@historical-decisions.md`.
-- Confirmed public source project and code/screen navigation: `@project.md`.
+- For Repo Spaces, Work Target, bookmarks, draft pins or Linked Work,
+  see `@product-model.md`.
+- For branch selection, Combined HEADs or comparing an edit with its
+  revert, see `@log-selection.md`.
+- For Work History, app roles, screens, implementation and tests,
+  go directly to `@project.md`.
+- For the reasons behind the early CLI and desktop trials,
+  see `@historical-decisions.md`.
 
 Implementation notes refer to 3753b45. Design decisions and proposals
 have separate dates and evidence. These drafts make no release claim. Return to

@@ -18,7 +18,7 @@ paths:
 | --- | --- | --- |
 | Domain Navigation Layer | Help agents find the reasoning and references behind a task, not just files that match a keyword. | `@dnl.md` |
 | Assenger | Explore a personal messenger for contacting another person's chosen AI agent, within the owner's boundaries. Prototype, not a public messaging service. | `@assenger.md` |
-| Hankan | Work with text in a selected screen area, starting with OCR and translation on macOS. | `@hankan.md` |
+| Hankan (한칸) | Work with text in a selected screen area, starting with OCR and translation on macOS. | `@hankan.md` |
 | Super Git | Make day-to-day Git work easier for people and terminal-based agents. | `@super-git.md` |
 
 Each product route explains intent and identifies confirmed source projects.

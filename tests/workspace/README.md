@@ -6,11 +6,11 @@ separately with `python3 -m unittest discover -s tests/dnl`.
 
 The test follows aliases used in the body from the root agent entry.
 It checks whether local knowledge pages are reachable without passing
-through examples, raw notes or another repository. It also checks each
-portal registration, product and project entries, source tokens,
-contribution guidance and the direct screen
-and verification routes for Hankan and Super Git. It needs no local path
-map. It cannot tell which path a reader will choose or prove behavior.
+through examples, raw notes or another repository. It also checks portal
+coverage, product and project entries, source tokens, contribution guidance
+and direct screen and verification routes for Hankan and Super Git.
+It needs no local path map. It cannot predict which route a reader will
+choose or prove runtime behavior.
 
 ## Test a fresh reader
 

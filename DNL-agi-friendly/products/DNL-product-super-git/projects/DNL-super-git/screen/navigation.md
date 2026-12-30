@@ -65,8 +65,8 @@ In the standard primary log, the lower changed-file list follows a
 selected commit; the viewer opened with the Space key holds its own snapshot.
 This viewer pin is independent of Work Target and Pin to Draft.
 Only the single-commit Table requests line counts. Multiple selected
-commits can provide a bounded union and an accumulated comparison only
-when the required chain is verified. First-parent/root and unavailable
+commits can show the union of touched paths even across gaps. Accumulated
+Diff additionally requires a verified consecutive chain without merges. First-parent/root and unavailable
 comparisons are different from a verified empty diff. Blame/last-edit
 attribution is not full selected-line history.
 
@@ -91,11 +91,15 @@ Read the scope and bounds in `@tauri/PRIMARY-LOGS.md` and
 
 The Work History section of `@tauri/WRITER-LAB.md` documents the primary
 Writer Lab window's recorded-attempt browser, including recorded-only,
-verified and verification-unavailable outcomes. Filtering the journal does
-not read Git. Selecting a record can verify bounded evidence. It is not
-a retry, write, rollback or automatic recovery action, and it does not
-import AppKit, Fetch or multi-repository runs. This describes source at
-the fixed revision, not a newly observed runtime result.
+verified and verification-unavailable outcomes. Filtering a page of up
+to 50 attempts does not read Git. Selecting a record may verify a reachable
+commit or the installed index and its backup. An older record can survive
+even when live verification fails.
+
+History cannot retry, write, roll back or recover an attempt. **Check
+Record** is a separate flow for a matching unresolved attempt. AppKit,
+Fetch and multi-repository runs are outside this journal. See the Work
+History row in `@checks.md` for the no-replay test.
 
 ### Source guides by question
 

@@ -7,6 +7,7 @@ paths:
   "@products.md": "{@DNL-agi-friendly}/products/README.md"
   "@system.md": "{@DNL-system}/README.md"
   "@workflow.md": "{@DNL-system}/workflow/README.md"
+  "@checks.md": "{@dnl-root}/tests/workspace/README.md"
   "@config": "{@dnl-root}/dnl-config.toml"
   "@example-product": "{@DNL-product-super-git}/README.md"
   "@example-project": "{@DNL-super-git}/README.md"
@@ -74,4 +75,5 @@ a contribution, follow `@contributing.md` before editing. If the
 answer requires reading a chronology, move the current answer to its
 owner and keep history available on demand. When two pages disagree,
 check intent and source separately. Record unresolved differences.
-Repair inbound links and verify one representative task as well as QA.
+Repair inbound links. Use `@checks.md` for the workspace tests and a
+fresh-reader question in addition to the portable QA checks.

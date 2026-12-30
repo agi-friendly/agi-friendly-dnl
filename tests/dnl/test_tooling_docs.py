@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import re
 import subprocess
-import tomllib
+import sys
 import unittest
 from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "scripts" / "dnl"))
+import toml_compat as tomllib
 KOREAN_TEXT = re.compile(r"[\uac00-\ud7a3]")
 
 
@@ -32,6 +34,7 @@ PORTABLE_DOCS = (
     REPO_ROOT / ".agents/skills/tree/SKILL.md",
     REPO_ROOT / "scripts/dnl/README.md",
     REPO_ROOT / "scripts/dnl/tree.md",
+    REPO_ROOT / "scripts/dnl/paths.md",
     REPO_ROOT / "scripts/dnl/query.md",
     REPO_ROOT / "scripts/dnl/qa.md",
     REPO_ROOT / "scripts/dnl/lint.md",
@@ -54,6 +57,8 @@ class PortableToolingDocsTest(unittest.TestCase):
         portal = (REPO_ROOT / "scripts/dnl/README.md").read_text(encoding="utf-8")
 
         required = (
+            "scripts/dnl/paths.py",
+            "scripts/dnl/paths.md",
             "scripts/dnl/tree.py",
             "scripts/dnl/tree.md",
             "scripts/dnl/query.py",

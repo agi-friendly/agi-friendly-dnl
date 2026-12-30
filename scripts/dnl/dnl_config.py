@@ -1,11 +1,18 @@
 from __future__ import annotations
 
 import fnmatch
-import tomllib
+import sys
 from collections.abc import Collection
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
+
+# Standalone tools and tests may put this directory later on sys.path.
+_TOOL_ROOT = str(Path(__file__).resolve().parent)
+if _TOOL_ROOT in sys.path:
+    sys.path.remove(_TOOL_ROOT)
+sys.path.insert(0, _TOOL_ROOT)
+import toml_compat as tomllib
 
 
 CONFIG_FILENAME = "dnl-config.toml"
@@ -62,6 +69,7 @@ class DnlConfigError(ValueError):
 class ExternalPathRule:
     required: bool
     validate: str
+    remote_url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -193,7 +201,7 @@ def _string(source: dict[str, Any], key: str, default: str) -> str:
 
 def _string_list(source: dict[str, Any], key: str, default: tuple[str, ...]) -> tuple[str, ...]:
     value = source.get(key, default)
-    if not isinstance(value, list | tuple) or not all(isinstance(item, str) for item in value):
+    if not isinstance(value, (list, tuple)) or not all(isinstance(item, str) for item in value):
         raise DnlConfigError(f"{key} must be a list of strings")
     return tuple(value)
 
@@ -214,7 +222,7 @@ def _tag_rules(source: dict[str, Any], label: str) -> dict[str, tuple[str, ...]]
     for key, value in source.items():
         if not isinstance(key, str):
             raise DnlConfigError(f"{label} keys must be strings")
-        if not isinstance(value, list | tuple) or not all(isinstance(item, str) for item in value):
+        if not isinstance(value, (list, tuple)) or not all(isinstance(item, str) for item in value):
             raise DnlConfigError(f"{label}.{key} must be a list of strings")
         rules[key] = tuple(value)
     return rules
@@ -225,7 +233,7 @@ def _profile_rules(source: dict[str, Any], label: str) -> dict[str, tuple[str, .
     for key, value in source.items():
         if not isinstance(key, str):
             raise DnlConfigError(f"{label} keys must be strings")
-        if not isinstance(value, list | tuple) or not all(isinstance(item, str) for item in value):
+        if not isinstance(value, (list, tuple)) or not all(isinstance(item, str) for item in value):
             raise DnlConfigError(f"{label}.{key} must be a list of strings")
         rules[key] = tuple(value)
     return rules
@@ -244,5 +252,12 @@ def _parse_external_paths(source: dict[str, Any], label: str) -> dict[str, Exter
             raise DnlConfigError(f"{label}.{key}.required must be a boolean")
         if not isinstance(validate, str):
             raise DnlConfigError(f"{label}.{key}.validate must be a string")
-        rules[key] = ExternalPathRule(required=required, validate=validate)
+        remote_url = value.get("remote_url")
+        if remote_url is not None:
+            from repository_identity import IdentityError, normalize_remote_url
+            try:
+                normalize_remote_url(remote_url)
+            except IdentityError as exc:
+                raise DnlConfigError(f"{label}.{key}.remote_url is invalid") from exc
+        rules[key] = ExternalPathRule(required=required, validate=validate, remote_url=remote_url)
     return rules

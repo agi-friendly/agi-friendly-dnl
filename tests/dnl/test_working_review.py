@@ -44,7 +44,8 @@ class WorkingReviewTest(unittest.TestCase):
             source = (directory / name).read_text(encoding="utf-8").splitlines()[1:]
             snapshots.append(source)
         before, after = snapshots
-        self.assertEqual(sum(a != b for a, b in zip(before, after, strict=True)), 1)
+        self.assertEqual(len(before), len(after))
+        self.assertEqual(sum(a != b for a, b in zip(before, after)), 1)
         self.assertFalse((directory / "C.txt").exists())
 
     def test_old_and_new_working_sources_stay_out_of_canonical_qa(self) -> None:

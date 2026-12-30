@@ -51,7 +51,7 @@ For an umbrella setup, you might keep:
 ```text
 README.md
 AGENTS.md
-PATHS.md
+PATHS.json
 dnl-config.toml
 DNL-system/
 .agents/skills/
@@ -81,16 +81,18 @@ For a concrete minimal walkthrough, read [Example Route](example-route.md).
 
 ## Step 4. Add Local Paths When Needed
 
-If your DNL points to source repositories outside the DNL folder, add a local `PATHS.md`.
+If your DNL points to source repositories outside the DNL folder, add a local `PATHS.json`.
 
 Example:
 
-```text
-- {@backend} :: /Users/you/work/my-backend
-- {@frontend} :: /Users/you/work/my-frontend
+```json
+{
+  "backend": "/home/example/work/my-backend",
+  "frontend": "/home/example/work/my-frontend"
+}
 ```
 
-`PATHS.md` is usually local and private. It lets the same DNL structure work across different machines.
+`PATHS.json` is usually local and private. It lets the same DNL structure work across different machines.
 
 ## Step 5. Let The Structure Grow
 

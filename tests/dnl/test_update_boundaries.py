@@ -92,7 +92,7 @@ class UpdateBoundariesTest(unittest.TestCase):
     def test_local_context_and_runtime_outputs_stay_ignored(self) -> None:
         # Without --no-index a tracked file also fails this check.
         paths = [
-            "PATHS.md",
+            "PATHS.json",
             "CURRENT_USER_DEMO.md",
             ".agents/skills/dnl-query/tag-index/manifest.json",
             ".agents/skills/dnl-query/link-index/manifest.json",

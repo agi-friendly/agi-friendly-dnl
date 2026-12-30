@@ -196,7 +196,7 @@ External paths declare logical variables for repositories or folders outside thi
 
 ```toml
 [paths.external]
-"backend" = { required = false, validate = "if-defined" }
+"backend" = { required = false, validate = "if-defined", remote_url = "https://example.invalid/team/backend.git" }
 "frontend" = { required = false, validate = "if-defined" }
 ```
 
@@ -210,12 +210,18 @@ paths:
 Current behavior:
 
 - The link index classifies these targets as `external`.
-- External targets are not checked on disk by the current public tooling.
-- `required` and `validate` are parsed as metadata, but the current public implementation does not enforce local external path existence.
-- Real machine-specific paths should usually live in local context such as `PATHS.md`, not in the public config.
+- Ordinary query and QA do not check external targets on disk. Use the explicit local resolver to inspect a selected token.
+- `required` and `validate` remain logical metadata in ordinary QA; the explicit resolver checks the requested binding.
+- Optional `remote_url` accepts credential-free HTTPS or Git SSH identity. The local resolver checks the exact checkout root and its single local origin, without contacting the Git remote. It never searches or chooses a sibling worktree. This does not establish that an explicitly selected mapped drive or mount is physically local.
+- Real machine-specific paths should usually live in local context such as `PATHS.json`, not in the public config.
 
 Use external paths when a DNL needs to point across repositories.
 For a Small DNL inside one repository, you can often leave this section empty.
+
+Resolve an explicitly configured token with
+`python3 scripts/dnl/paths.py '{@backend}/src'`. A local-only convenience
+token may be used for a directory without a shared remote rule. Local
+paths and credentials must never be added to shared configuration.
 
 ## `[profiles]`
 
@@ -320,7 +326,7 @@ Use this for folders where the document role is predictable.
 - create folders
 - make an agent read documents automatically
 - replace `AGENTS.md`
-- replace local `PATHS.md`
+- replace local `PATHS.json`
 - enforce the whole DNL hierarchy
 - validate external repositories on disk in the current public tooling
 - change the core YAML frontmatter schema
@@ -344,7 +350,7 @@ Add the folder to `profiles.portal` first.
 
 ### Treating external paths as local filesystem paths
 
-External path variables are logical names. Keep machine-specific paths in local context, usually `PATHS.md`.
+External path variables are logical names. Keep machine-specific paths in local context, usually `PATHS.json`.
 
 ### Scanning public docs accidentally
 

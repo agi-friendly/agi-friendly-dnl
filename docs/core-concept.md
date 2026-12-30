@@ -26,7 +26,7 @@ DNL can use a few simple pieces:
 - folders for coarse structure
 - local links for public reader documentation
 - YAML path tokens for agent-oriented DNL documents
-- `PATHS.md` for local repository path mapping
+- `PATHS.json` for local repository path mapping
 - `working/` for active investigation and design source material
 - `.working-archive/` for completed raw bundles
 - authoring rules to keep the layer coherent over time

@@ -14,6 +14,7 @@ DNL tooling used by people and agents.
 
 | Role | Executable | Guide |
 | --- | --- | --- |
+| Explicit local path resolution | [`scripts/dnl/paths.py`](paths.py) | [`scripts/dnl/paths.md`](paths.md) |
 | Scoped tree view | [`scripts/dnl/tree.py`](tree.py) | [`scripts/dnl/tree.md`](tree.md) |
 | Generated-index query | [`scripts/dnl/query.py`](query.py) | [`scripts/dnl/query.md`](query.md) |
 | Optional document review hints | [`scripts/dnl/lint.py`](lint.py) | [`scripts/dnl/lint.md`](lint.md) |
@@ -29,7 +30,7 @@ fail QA or add a required step to AI authoring.
 
 ## Requirements
 
-Python 3.11 or newer is required. `tree.py` can optionally use the dependency
+Python 3.9 or newer is required. Python 3.9 and 3.10 use the bundled MIT-licensed Tomli 2.3.0 reader; 3.11+ uses standard-library tomllib. No TOML package installation is required. `tree.py` can optionally use the dependency
 listed in `scripts/dnl/requirements.txt` for complete `.gitignore` matching.
 
 ## Generated runtime state

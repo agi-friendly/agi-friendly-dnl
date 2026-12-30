@@ -13,7 +13,7 @@ Define clear default actions so the agent can start with confidence and skip unn
 ## Allowed actions by default
 
 - Confirm task scope and choose the right path of `DNL-system` before touching project data.
-- Read repository files and use local context files (`PATHS.md`, `CURRENT_USER.md`, etc.) when they exist.
+- Read repository files and use local context files (`PATHS.json`, `CURRENT_USER.md`, etc.) when they exist.
 - Summarize known facts, assumptions, constraints, and uncertainties before proposing changes.
 - Propose edits with file-level granularity and keep changes minimal and reviewable.
 - Draft or revise DNL and documentation in the style requested by this repository.

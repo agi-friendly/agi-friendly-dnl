@@ -49,7 +49,7 @@ PATH_LINE = re.compile(r"^\s*-\s*\[PATH\]\s*")
 
 # Treat these missing targets as UNVERIFIED (they are commonly gitignored).
 GITIGNORED_LIKE = {
-    "PATHS.md",
+    "PATHS.json",
     "CURRENT_USER.md",
     "CURRENT_USER",
 }

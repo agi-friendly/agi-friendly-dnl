@@ -38,7 +38,7 @@ DNL-example/runbooks/login-callback.md
 
 When adapting it to a real project, choose your own DNL root name and update `AGENTS.md` plus `dnl-config.toml` to match.
 
-`PATHS.md` is optional when all source code lives in the same repository. Use it when a route needs local source paths outside the DNL repository.
+`PATHS.json` is optional when all source code lives in the same repository. Use it when a route needs local source paths outside the DNL repository.
 
 ## The Route
 
@@ -50,7 +50,7 @@ AGENTS.md
   -> DNL-example/domains/auth.md
   -> DNL-example/runbooks/login-callback.md
   -> DNL-example/maps/code-map.md
-  -> source path or PATHS.md token
+  -> source path or PATHS.json token
 ```
 
 Each step has one job.
@@ -85,10 +85,12 @@ src/services/session/
 tests/auth/
 ```
 
-If the source lives in another repository, keep the machine-specific path in `PATHS.md`:
+If the source lives in another repository, keep the machine-specific path in `PATHS.json`:
 
-```text
-- {@webapp} :: /Users/you/work/platform-webapp
+```json
+{
+  "webapp": "/home/example/work/platform-webapp"
+}
 ```
 
 Then the DNL route can say:

@@ -19,7 +19,7 @@ python3 scripts/dnl/lint.py DNL-system/authoring
 python3 scripts/dnl/lint.py --paths-threshold 25
 ```
 
-Python 3.11+ is required; no additional dependencies are needed. On Windows,
+Python 3.9+ is required; no additional dependencies are needed. On Windows,
 use `python -X utf8` instead of `python3`.
 
 ## Scope and Results

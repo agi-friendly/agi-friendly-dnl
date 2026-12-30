@@ -48,7 +48,7 @@ or native input/accessibility acceptance on every platform.
 | Checkout / View | Actual local HEAD versus the log scope: HEAD, branch, tag, cached tracking ref or All Commits. Viewing a ref does not check it out. |
 | Work Target / Draft | The explicit local pin and saved draft; independent of the viewed log and selected row. Local choices do not stage files. |
 | Changes / Files | Changes compares working versions with index and HEAD. Files inspects a committed revision. A working version, a staged version and a committed version are distinct. |
-| Bookmark / Pin / Linked Work | A place to revisit, a reference attached to one saved draft, and an explicitly named relationship between commits. None rewrites Git history. |
+| Bookmark / Pin / Linked Work | A place to revisit, one of potentially many references attached to a saved draft, and an explicitly named relationship between commits. None rewrites Git history. |
 
 Switching a space, moving a reading position or selecting another commit
 must not change actual HEAD, transfer a draft, fetch or start Git writes.
@@ -63,11 +63,20 @@ A change to one record and a change to the future default are distinct.
 The policy allows a person to choose a retention period or keep an item,
 without affecting Git data when the reference expires.
 
-The [desktop guide][desktop] documents the narrower implemented shapes:
-commit bookmarks in the eligible primary windows allow period options and
-an optional new default, calculated from the original save time. Draft
-pins currently attach one commit reference to a nonblank saved draft and
-have a fixed 24-hour period; bookmark defaults do not change pins.
+At [3753b45][desktop], commit bookmarks let the user change a period
+from the original save time and optionally set a default for new bookmarks.
+
+**One saved draft can have many pins.** In the primary standard Organizer
+or Manager Practice window, a pin action attaches one loaded commit to
+one saved, nonblank draft. The limit is 64 references across the profile,
+including expired and unavailable ones. Each pin lasts 24 hours from its
+first save. Pinning it again or changing the bookmark default leaves that
+deadline unchanged.
+
+Editing the same draft keeps its pins. Discarding and recreating identical
+text creates a different draft. Old pins also become unavailable after an
+explicit restore on a changed branch or HEAD. They remain removable.
+
 Pins do not insert message text. Neither expiry nor removing a record
 clears the Git index, working files or commit history. Expired or
 unavailable records must not be treated as verified source references.
@@ -82,6 +91,7 @@ guesswork.
 
 Combined HEADs is an optional pair of local history sources, the viewed
 checkout and pinned Work Target. Each row retains source and full commit ID.
+If both checkouts contain the same commit, it appears once per checkout.
 The two local observations are not a global chronology or a joint commit.
 Opening or filtering the pair leaves the Work Target and draft unchanged.
 

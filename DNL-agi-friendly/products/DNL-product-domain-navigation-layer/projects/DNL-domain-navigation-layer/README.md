@@ -13,7 +13,7 @@ paths:
 
 Use `@contributing.md` and the selected `@source-repo/AGENTS.md` for
 changes to the public starter. This workspace integrated the local
-starter branch at `0b58e0fc27e16b9197f020496e22cfef6de76b09`, based on
+starter branch at `55534027cedbfa90bdd49c2e95e7edee7c461aff`, based on
 `55056a2cf992e5d536519cbfc6dcd647e4d6234a`. Check the selected revision
 before editing. Integration here makes no claim about publication.
 

@@ -2,13 +2,21 @@
 
 Source baseline: [Super Git main 3753b45](https://github.com/agi-friendly/super-git/tree/3753b45f912f2c2c844665be5a64c2f5b3daf2b2). Source paths below are relative to that product repository, not this DNL repository. This map is a routing aid, not a verification run or current executable instruction.
 
+> **2026-12-31 review.** This is the original intake map. Use the
+> [reviewed screen routes](../../DNL-agi-friendly/products/DNL-product-super-git/projects/DNL-super-git/screen/navigation.md)
+> and [role-specific checks](../../DNL-agi-friendly/products/DNL-product-super-git/projects/DNL-super-git/build-test/README.md)
+> for implementation work. The intake grouped some Practice controls and
+> test modules with ordinary navigation. In particular, do not use the
+> Branch Manager, patch export or test-only HEADs entries below as evidence
+> of ordinary behavior.
+
 ## Suggested first five minutes for a new AI agent
 
 1. Identify the task type: log reading, repository organization, local draft or changes review, committed-file investigation, or a proposed write/network action.
 2. Read the product checkout's `AGENTS.md` and entry documentation. Confirm the requested branch/revision and role; do not assume the product main has a local trial feature.
 3. Start with `desktop/tauri/README.md`. Its sections describe current launch/role boundaries. Use `docs/desktop-parity.md` as historical mapping to the AppKit baseline, not a current Tauri readiness table. `docs/desktop.md` describes that older shell.
 4. Identify the active checkout, viewed scope, profile and pinned Work Target. Do not equate a row selected in another tab with a pending mutation destination.
-5. Follow the screen row below to the owning frontend and native boundary, then the Rust core as needed. Read only the relevant files. If there is runtime uncertainty, name it; do not turn a test definition into a result.
+5. Follow the reviewed screen routes above to the owning frontend and native boundary, then the Rust core as needed. Read only the relevant files. If there is runtime uncertainty, name it; do not turn a test definition into a result.
 
 ## Screen routes (source and README inspection, not a physical GUI check)
 

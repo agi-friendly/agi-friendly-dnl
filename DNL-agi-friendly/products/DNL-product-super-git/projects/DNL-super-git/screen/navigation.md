@@ -3,58 +3,53 @@ name: "Super Git desktop navigation and capability boundaries"
 status: "draft"
 tags: ["map-dnl", "guide-dnl", "super-git"]
 paths:
-  "@super-git.md": "{@DNL-product-super-git}/README.md"
+  "@project.md": "{@DNL-super-git}/README.md"
   "@product-model.md": "{@DNL-product-super-git}/domains/product-model.md"
+  "@checks.md": "{@DNL-super-git}/build-test/README.md"
+  "@source": "{@super-git}"
+  "@tauri": "{@super-git}/desktop/tauri"
+  "@web": "{@super-git}/desktop/tauri/web/src"
+  "@native": "{@super-git}/desktop/tauri/src"
 ---
 
 # Super Git desktop navigation and capability boundaries
 
-Use this map when a task refers to a Super Git UI control, local history or
-repository organization. Start with `@super-git.md` and `@product-model.md`
-for terminology. The source anchor is [main 3753b45][source], inspected
-on 2026-12-30. It is not an assertion about a released binary or test result.
+See `@project.md` for the inspected revision and `@product-model.md` for
+the user-facing terms. Identify the checkout, viewed scope, Work Target,
+platform and app role. Confirm the feature and launcher in `@tauri/README.md`
+and `@native/main.rs`. Use `@checks.md` for the corresponding test.
 
-## Start here
+## Screen to implementation
 
-1. Confirm the requested product checkout, source revision, platform and
-   app role. Read its AGENTS.md and the [Tauri guide][desktop]. The [AppKit
-   guide][appkit] and [desktop parity map][parity] preserve earlier
-   behavior and reference scenarios; they are not the current capability list.
-2. Identify the active checkout, viewed scope and Work Target before using
-   a screen. Local profile hints do not replace fresh identity evidence.
-3. Select the route below, inspect only the relevant files and native scope
-   checks, then follow into the Rust core when the question requires it.
-   Test definitions and source presence are not observed execution.
-4. Report unknown, stale or unavailable explicitly. No read action may be
-   interpreted as permission to stage, commit, contact a remote or repair
-   a worktree.
-
-## Screen → implementation
-
-Paths in this table are relative to the fixed **product** source repository,
-not the DNL repository. Frontend paths start at `desktop/tauri/web/src/`;
-native paths start at `desktop/tauri/src/`. Use the public source tree
-to check a path if starting from another revision.
-
-| Surface and intent | Frontend entry points | Native entry points |
+| User question | Interface | Native code |
 | --- | --- | --- |
-| Work log: history, graph, selection, refs | app.ts, history.ts, graph.ts, ime.ts, ref_picker.ts | reader.rs, navigation.rs, session.rs |
-| Find Action and Branches & Tags | action_palette.ts, ref_picker.ts, branches.ts | session/branches.rs, navigation.rs |
-| Repo Manager, registration and saved Spaces | manager.ts, tracking.ts | organizer.rs, discovery.rs, organizer/proposal.rs, workspace/model.rs, workspace/store.rs |
-| macOS Main Once / Main Only | main_only.ts, primary_logs.ts | organizer/main_only.rs, organizer/main_only/picker.rs, worker/main_only.rs |
-| Overview and registered Worktree HEADs | overview.ts, worktree_heads.ts, branch_table.ts | overview.rs, organizer/heads.rs, session/branches.rs |
-| Work Target, draft and local Changes inspection | draft.ts, file_choices.ts, changes.ts, selection_review.ts | workspace/drafts.rs, changes.rs, session/reviews.rs, preview.rs |
-| Selected commit paths and following/pinned viewer | single_follow.ts, selected_files.ts, quicklook.ts, statistics.ts | revision.rs, revision/statistics.rs, session/single.rs, session/selected.rs |
-| File viewer, diff, blame, last edits | revision.ts, file_lines.ts, patch_reader.ts, split_view.ts, blame.ts, selection_history.ts | revision/single.rs, revision/blame.rs, revision/viewer.rs, session/patch.rs |
-| Local references and selected context copy | copy_context.ts, bookmarks.ts, draft_pins.ts, links.ts | bookmarks.rs, bookmarks/pins.rs, links.rs, workspace/drafts.rs |
-| Combined HEADs | combined.ts | combined.rs |
-| Writer Lab Work History: recorded attempts and evidence | work_history.ts | writer/history.rs, writer/history/evidence.rs |
+| How does the Work log track history, graph and text input? | `@web/app.ts`, `@web/history.ts`, `@web/graph.ts`, `@web/ime.ts` | `@native/reader.rs`, `@native/navigation.rs`, `@native/session.rs` |
+| Where does Find Action open Branches & Tags? | `@web/action_palette.ts`, `@web/ref_picker.ts` | `@native/reader.rs`, `@native/navigation.rs` |
+| How does Manager register a checkout and save spaces? | `@web/manager.ts`, `@web/tracking.ts` | `@native/organizer.rs`, `@native/discovery.rs`, `@native/organizer/proposal.rs`, `@native/workspace/store.rs` |
+| How does macOS open a main without admitting siblings? | `@web/main_only.ts`, `@web/primary_logs.ts` | `@native/organizer/main_only.rs`, `@native/organizer/main_only/picker.rs`, `@native/worker/main_only.rs` |
+| Which registered worktree HEADs can I see? | `@web/worktree_heads.ts`, `@web/manager.ts` | `Check::catalog` in `@native/organizer.rs`. The separate `@native/organizer/heads.rs` contains tests. |
+| Where is the macOS Open Tabs overview? | `@web/overview.ts` | `@native/research.rs`, `@native/overview.rs` |
+| Which checkout owns the saved draft? | `@web/manager.ts`, `@web/draft.ts` | `@native/workspace/model.rs`, `@native/workspace/drafts.rs` |
+| How does macOS inspect pinned Changes with Apple Git? | `@web/changes.ts`, `@web/preview.ts` | `inspect_changes` in `@native/inspection.rs`, `@native/changes.rs`, `@native/changes/candidate.rs` |
+| What follows the selected commit and what stays open? | `@web/single_follow.ts`, `@web/selected_files.ts`, `@web/log_preview.ts`, `@web/quicklook.ts`, `@web/patch_counts.ts` | `@native/revision/single.rs`, `@native/session/single.rs`, `@native/session/selected.rs` |
+| How do I inspect a file, diff or last edit? | `@web/revision.ts`, `@web/file_lines.ts`, `@web/patch_reader.ts`, `@web/split_view.ts`, `@web/blame.ts`, `@web/selection_history.ts` | `inspect_revision` in `@native/inspection.rs`, `@native/revision.rs`, `@native/revision/blame.rs`, `@native/revision/viewer.rs` |
+| What goes into Copy Context? | `@web/copy_context.ts`, `@web/columns.ts`, `@web/file_choices.ts` | `@native/session/selected.rs` supplies selected file data. |
+| What keeps bookmarks, draft pins and links distinct? | `@web/bookmarks.ts`, `@web/draft_pins.ts`, `@web/links.ts` | `@native/research.rs`, `@native/bookmarks.rs`, `@native/bookmarks/pins.rs`, `@native/links.rs` |
+| How do two checkouts contribute to Combined HEADs? | `@web/combined.ts` | `@native/research.rs`, `@native/combined.rs` |
 
-Use `crates/super-git-core/src/git/` or `crates/super-git-core/src/config/`
-only after identifying the native route. The product repository owns
-implementation details, not this map.
+### Separate roles
 
-## Main included does not mean ordinary enabled
+| Question | Interface | Native code |
+| --- | --- | --- |
+| How does Branch Manager Practice compare branches on macOS? | `@web/branches.ts`, `@web/branch_table.ts` | `@native/session/branches.rs` |
+| Where does macOS Manager Practice preview and save one patch? | `@web/patch.ts` | `@native/session/patch.rs`, `@native/patch_export.rs` |
+| How does Writer Lab read Work History? | `@web/work_history.ts` | `@native/writer/history.rs`, `@native/writer/history/evidence.rs` |
+
+Follow a native route into `@source/crates/super-git-core/src/git` or
+`@source/crates/super-git-core/src/config` when necessary. For earlier AppKit
+scenarios see `@source/docs/desktop.md` and `@source/docs/desktop-parity.md`.
+
+## Which role can use the feature?
 
 These are source-level observations at the fixed baseline. The role,
 selection, checkout and evidence guards in the product remain authoritative.
@@ -67,7 +62,8 @@ selection, checkout and evidence guards in the product remain authoritative.
 | Unavailable in ordinary desktop | Git write and network controls; real-account authentication; general partial-family admission; working inspection in ordinary Windows. Windows does not gain macOS Main Only. Do not infer parity from source presence or prior AppKit demonstrations. |
 
 In the standard primary log, the lower changed-file list follows a
-selected commit; a separate Space viewer pins its current snapshot.
+selected commit; the viewer opened with the Space key holds its own snapshot.
+This viewer pin is independent of Work Target and Pin to Draft.
 Only the single-commit Table requests line counts. Multiple selected
 commits can provide a bounded union and an accumulated comparison only
 when the required chain is verified. First-parent/root and unavailable
@@ -88,40 +84,27 @@ folders. A lock marker is not a diagnosis or deletion recommendation.
 The main-only record is separate from the normal catalog, tabs, spaces,
 working status, target and draft. No automatic reopening on restart, no
 ordinary family or write grant, no Windows equivalent at this anchor.
-Read the scope and bounds in [Primary Logs][primary] and the [desktop
-guide][desktop]. Partial Family Practice is a separate synthetic scope.
+Read the scope and bounds in `@tauri/PRIMARY-LOGS.md` and
+`@tauri/README.md`. Partial Family Practice is a separate synthetic scope.
 
 ### Writer Lab Work History
 
-The [Writer Lab guide][writer], Work History section, documents the primary
+The Work History section of `@tauri/WRITER-LAB.md` documents the primary
 Writer Lab window's recorded-attempt browser, including recorded-only,
-verified and verification-unavailable outcomes. Its source route is
-`work_history.ts` to `writer/history.rs` and
-`writer/history/evidence.rs`. Reading or filtering the journal does not
-itself read Git; selecting a record can verify bounded evidence. It is not
+verified and verification-unavailable outcomes. Filtering the journal does
+not read Git. Selecting a record can verify bounded evidence. It is not
 a retry, write, rollback or automatic recovery action, and it does not
 import AppKit, Fetch or multi-repository runs. This describes source at
 the fixed revision, not a newly observed runtime result.
 
-### Product-owned detail guides
+### Source guides by question
 
-Read only the applicable document in the fixed [Tauri tree][tauri]:
-WORK-CHANGES.md and WRITER-LAB.md (inspection and write-role boundaries);
-FETCH.md (offline review vs generated fixture transfer); PRIMARY-LOGS.md,
-SELECTED-CHECKOUT.md and PARTIAL-FAMILY-MODEL.md (main/partial scope);
-BLAME-INTEGRATION.md and RANGE-TRACE-PREWORK.md (line attribution vs
-trace research); MANAGER-BRANCHES.md (local branch comparison).
-A hidden test, synthetic fixture or timing measurement cannot establish
-physical native dialogs or ordinary product permissions.
+- Changes and writing roles use `@tauri/WORK-CHANGES.md` and `@tauri/WRITER-LAB.md`.
+- Offline review and fixture transfer use `@tauri/FETCH.md`.
+- Main-only and partial-family reads use `@tauri/SELECTED-CHECKOUT.md` and `@tauri/PARTIAL-FAMILY-MODEL.md`.
+- Attribution and experimental tracing use `@tauri/BLAME-INTEGRATION.md` and `@tauri/RANGE-TRACE-PREWORK.md`.
+- Local branch comparison uses `@tauri/MANAGER-BRANCHES.md`.
 
-No screenshot is claimed as current evidence by this map. Runtime
-availability, native picker/IME/accessibility and actual user profile
-migration require separate, revision-bound observations.
-
-[source]: https://github.com/agi-friendly/super-git/tree/3753b45f912f2c2c844665be5a64c2f5b3daf2b2
-[desktop]: https://github.com/agi-friendly/super-git/blob/3753b45f912f2c2c844665be5a64c2f5b3daf2b2/desktop/tauri/README.md
-[appkit]: https://github.com/agi-friendly/super-git/blob/3753b45f912f2c2c844665be5a64c2f5b3daf2b2/docs/desktop.md
-[parity]: https://github.com/agi-friendly/super-git/blob/3753b45f912f2c2c844665be5a64c2f5b3daf2b2/docs/desktop-parity.md
-[primary]: https://github.com/agi-friendly/super-git/blob/3753b45f912f2c2c844665be5a64c2f5b3daf2b2/desktop/tauri/PRIMARY-LOGS.md
-[tauri]: https://github.com/agi-friendly/super-git/tree/3753b45f912f2c2c844665be5a64c2f5b3daf2b2/desktop/tauri
-[writer]: https://github.com/agi-friendly/super-git/blob/3753b45f912f2c2c844665be5a64c2f5b3daf2b2/desktop/tauri/WRITER-LAB.md#work-history
+Check runtime availability, native dialogs, IME, accessibility and
+profile migration independently. A hidden fixture run cannot demonstrate
+those results.

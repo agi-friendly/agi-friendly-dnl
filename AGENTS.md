@@ -21,10 +21,10 @@ paths:
   "@upstream-updates.md": "{@dnl-root}/docs/upstream-updates.md"
 ---
 
-# Before answering:
+# AI entrypoint
 - Treat this file as the AI entrypoint for the repository.
 - Read and follow `@dnl-system.md` as the system portal.
-- Use `@ai-context-loading.md` and `@ai-doc-selection-rules.md` to decide which documents to load next.
+- Use `@ai-context-loading.md` and `@ai-doc-selection-rules.md` to select the next route by task and subject. Load only the relevant branch.
 - `@ai-local-context.md` when you need repository-local path mapping or current-user handoff.
 - `@paths-json.md` and `@current-user-md.md` if the task depends on local context details.
 - If the task mentions a skill, use `.agents/skills/{skill}/SKILL.md` as the source of truth.

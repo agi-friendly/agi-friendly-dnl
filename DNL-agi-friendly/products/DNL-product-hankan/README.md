@@ -14,8 +14,9 @@ Work with text in a selected part of the screen, starting with OCR,
 capture and translation on macOS. Development snapshots are not release
 promises.
 
-- User-facing capture and translation concepts: `@capture-translation.md`.
-- Confirmed public source project and entry points: `@project.md`.
+- Can I copy a skipped URL or a line already in the target language?
+  What if translation fails? See `@capture-translation.md`.
+- To trace a missing original or reproduce it on macOS, start at `@project.md`.
 - Other products: `@products.md`.
 
 No Windows implementation or distribution readiness is established here.

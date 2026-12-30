@@ -9,19 +9,27 @@ paths:
 
 # Hankan capture and translation concepts
 
-At the public source README revision 03ba478, Hankan describes two user
-entry flows: capture/annotation and area translation. Capture can select a
-region, window or monitor; annotation and local image export belong to that
-capture workflow. Translation starts with recognized text from the selected
-area. The source README identifies Apple Vision and Apple's translation
-engine, plus an optional local AI translation engine. These are distinct
-capabilities: OCR and retaining original text do not prove translation
-success.
+Capture lets a user select a region, window or monitor, annotate the image
+and export it locally. Area translation starts with Apple Vision OCR.
 
-The source README describes preview development and platform permission/
-language-pack verification as separate work. Do not infer current release
-readiness, physical hotkey success or broader platform support from the
-source descriptions. For exact source routes see `@project.md`; return to
-`@product.md` for the product purpose.
+## Can I copy text that was skipped or failed to translate?
 
-[Public source README at 03ba478](https://github.com/agi-friendly/hankan/blob/03ba478a2ad62b2fc99b493ad056178c279811a1/README.md).
+**Yes, if OCR returned text.** In the area translation overlay, **Copy source**
+uses the recognized text. For example, when translating into Korean, a
+recognized URL and a line already in Korean remain in the copy even when
+neither goes to the translator.
+
+Skipping language pack preparation, stopping translation or losing the
+translation engine leaves that text available. A capture failure, OCR
+error or empty recognition can leave nothing to copy.
+
+- Apple is the default first engine. Choosing local AI uses oMLX directly.
+  If it fails, switching back to Apple is a user choice.
+- A failed local retry on unchanged text keeps existing Apple results.
+  Editing the source starts a new document on retry, so old translations
+  no longer apply.
+- Live mode uses Apple for new paragraphs. Its source follows the displayed
+  result as the screen changes.
+
+For the evidence revision, implementation and reproduction steps, open
+`@project.md`. Return to `@product.md` for the product scope.

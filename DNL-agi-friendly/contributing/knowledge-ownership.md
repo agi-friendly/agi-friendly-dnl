@@ -44,9 +44,33 @@ Link to that answer from the other places where the question arises.
   Split an independent task into a leaf when its details obscure other
   tasks. Skip empty directories and invented conventions.
 
+## Where to put the next answer
+
+Use these names when a topic needs its own route. For a small product,
+the portal can hold a short answer until the topic grows. Existing routes
+stay in place until their links and readers can move with them.
+
+| Layer | Topic | What belongs there |
+| --- | --- | --- |
+| Product | `domains/` | Vocabulary, relationships, rules and exceptions across implementations. |
+| Product | `decisions/` | A dated choice, the problem it solved, rejected options and when to reconsider. |
+| Product | `ux/` | Interaction intent, default behavior and examples that distinguish similar actions. |
+| Project | `architecture/` | Component ownership and the path a request follows through this implementation. |
+| Project | `screen/` | A visible control, the owning source and role or platform restrictions. |
+| Project | `coding-rule/` | Local invariants, exceptions and the source guide that enforces them. |
+| Project | `git-info/` | How contributors prepare changes for review in this repository. |
+| Project | `build-test/` | Which environment, fixture and checks answer a question. Link to maintained commands. |
+| Project | `troubleshooting/` | A recurring symptom, how to distinguish causes and how to confirm recovery. |
+
+For example, a request to change how long a draft pin lasts starts with
+the product rule and its rationale. The project identifies the affected
+screen, storage and checks. A trial duration and unresolved edge cases
+belong in working notes. Keep the product rule in one place.
+
 ## Check the route after a change
 
-Start from `@contributing.md` with the original user question. If the
+Start from the root agent entry with the original user question. For
+a contribution, follow `@contributing.md` before editing. If the
 answer requires reading a chronology, move the current answer to its
 owner and keep history available on demand. When two pages disagree,
 check intent and source separately. Record unresolved differences.

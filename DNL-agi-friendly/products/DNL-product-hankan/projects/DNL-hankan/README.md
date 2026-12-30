@@ -4,6 +4,7 @@ status: "draft"
 tags: ["portal-dnl", "hankan", "source"]
 paths:
   "@product.md": "{@DNL-product-hankan}/README.md"
+  "@contributing.md": "{@DNL-agi-friendly}/contributing/README.md"
   "@source": "{@hankan}"
   "@screen-map.md": "{@DNL-hankan}/screen/navigation.md"
   "@build-test.md": "{@DNL-hankan}/build-test/README.md"
@@ -20,5 +21,5 @@ paths:
 Source evidence at `03ba478a2ad62b2fc99b493ad056178c279811a1` covers the
 macOS area translation flow, relevant tests and build guides. No app,
 test, permission prompt or language pack dialog was run for this map.
-Before editing, verify the selected `@source` checkout and revision and
-read `@source/README.md`.
+Before editing, follow `@contributing.md`, verify the selected `@source`
+checkout and revision, then read `@source/README.md`.

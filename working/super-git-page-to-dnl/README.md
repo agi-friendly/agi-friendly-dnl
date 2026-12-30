@@ -24,6 +24,7 @@ Extract durable product knowledge from the product planning and user review Page
 1. [Product model and durable decisions](product-model.md) — glossary and product intent candidates.
 2. [Screen and source navigation](navigation-map.md) — source-anchored route for a new agent, with ordinary vs trial scope.
 3. [Claim review and open questions](claim-review.md) — proposed promotion dispositions, page provenance and working-only backlog.
+4. [Source documentation inventory](source-inventory.md) — all 71 Markdown files at the reference revision, with suggested owners and review priorities.
 
 ## Promotion notes
 

@@ -2,10 +2,10 @@
 
 This is [AGI-Friendly](https://agi-friendly.com/)'s working knowledge map, built on the [public DNL starter](https://github.com/agi-friendly/domain-navigation-layer). It keeps the context behind decisions visible without publishing private source.
 
-- [Start here: brand and team](DNL-shared/README.md)
-- [Explore the product map](DNL-shared/products/map.md)
-- [Why does the site feature DNL and list three other products?](DNL-shared/products/catalogue-decisions.md)
-- [Follow a real task: update a product’s website status](DNL-shared/runbooks/website-product-status.md)
+- [Start here: organization and team](DNL-agi-friendly/README.md)
+- [Explore the product map](DNL-agi-friendly/products/README.md)
+- [Why does the site feature DNL and list three other products?](DNL-agi-friendly/products/catalogue-decisions.md)
+- [Follow a real task: update a product’s website status](DNL-agi-friendly/operations/DNL-homepage/website-product-status.md)
 - [AI entry point](AGENTS.md)
 
 The rest of this README describes the shared DNL starter. Its login example is fictional.
@@ -186,12 +186,12 @@ At its largest, it can be an umbrella knowledge repository that routes across ma
 README.md
 PATHS.json
 DNL-system/
-DNL-shared/
-products/
-  DNL-product-platform/
-    projects/
-      DNL-webapp/
-      DNL-api-server/
+DNL-agi-friendly/
+  products/
+    DNL-product-platform/
+      projects/
+        DNL-webapp/
+        DNL-api-server/
 working/
 .working-archive/
 ```

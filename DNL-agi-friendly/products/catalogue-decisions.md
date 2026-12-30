@@ -1,10 +1,10 @@
 ---
 name: "Why the AGI-Friendly catalogue looks this way"
-status: "active"
+status: "draft"
 tags: ["decision", "agi-friendly", "products", "website"]
 paths:
-  "@product-map.md": "{@DNL-shared}/products/map.md"
-  "@website-product-status.md": "{@DNL-shared}/runbooks/website-product-status.md"
+  "@product-map.md": "{@DNL-agi-friendly}/products/README.md"
+  "@website-product-status.md": "{@DNL-agi-friendly}/operations/DNL-homepage/website-product-status.md"
 ---
 
 # Why the AGI-Friendly catalogue looks this way
@@ -13,9 +13,9 @@ Start with `@product-map.md` for the current products. These decisions explain h
 
 ## Should the website get a fifth card?
 
-**Problem.** The product map includes the website because contributors need to know where visitors find our work. Counting every row as a product would add a card for the catalogue itself.
+**Problem.** Historically, the product map included the website because contributors need to know where visitors find our work. Counting the publishing channel as a product would add a card for the catalogue itself.
 
-**Decision.** Keep the website on the map as the publishing and discovery channel. List four products in the [public catalogue](https://agi-friendly.com/#projects) and its [feed](https://agi-friendly.com/projects.json).
+**Decision.** Keep the website as the publishing and discovery channel, routed separately from the product list. List four products in the [public catalogue](https://agi-friendly.com/#projects) and its [feed](https://agi-friendly.com/projects.json).
 
 **Reason.** A visitor choosing a tool should see what they can use. A contributor finding where to publish a change also needs the channel on the map.
 

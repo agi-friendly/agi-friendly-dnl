@@ -27,7 +27,7 @@ working/{working-name}/README.md
 Use this section for work where the real subject lives in an external product, domain, project, source repository, or documentation area.
 The working bundle preserves source material until reusable knowledge is promoted.
 
-- None by default.
+- [Super Git Page-to-DNL intake](super-git-page-to-dnl/README.md): product model, navigation and claim review candidates (not-ready).
 
 ## DNL Internal Work (`dnl-internal`)
 

@@ -5,7 +5,7 @@
 - DNL Status: not-ready
 - Product evidence baseline: Super Git main `3753b45f912f2c2c844665be5a64c2f5b3daf2b2`
 - DNL baseline: `66885b2bb49ac0bb97801270e987f91f772d3b56`
-- Scope: source-material registration and eight individually approved claim extractions; no whole-bundle promotion, activation, commit, release, or product changes.
+- Initial scope: source-material registration and eight individually approved claim extractions. The bundle remains open. Documentation commits do not activate claims or authorize product changes or release.
 
 ## Purpose
 
@@ -25,6 +25,7 @@ Extract durable product knowledge from the product planning and user review Page
 2. [Screen and source navigation](navigation-map.md) — source-anchored route for a new agent, with ordinary vs trial scope.
 3. [Claim review and open questions](claim-review.md) — proposed promotion dispositions, page provenance and working-only backlog.
 4. [Source documentation inventory](source-inventory.md) — all 71 Markdown files at the reference revision, with suggested owners and review priorities.
+5. [Design follow-up](design-follow-up.md) — retention, selected context and switching questions that need separate checks.
 
 ## Promotion notes
 

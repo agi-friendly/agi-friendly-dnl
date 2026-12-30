@@ -5,6 +5,7 @@ tags: ["decision", "super-git", "ux", "history"]
 paths:
   "@product.md": "{@DNL-product-super-git}/README.md"
   "@model.md": "{@DNL-product-super-git}/domains/product-model.md"
+  "@tauri": "{@super-git}/desktop/tauri"
   "@screen.md": "{@DNL-super-git}/screen/navigation.md"
 ---
 
@@ -32,8 +33,8 @@ commit, A1 or B1. The proposed union contains R, A1 and B1 once each.
 A symmetric difference omits R. If both labels point to A1, the union
 contains A1 and R once each. The two labels remain distinct choices.
 
-This is design intent. At [3753b45][picker] the reference picker opens one
-exact ref. The separate Combined HEADs view in `@model.md` reads two local
+This is design intent. At `3753b45` the picker in
+`@tauri/web/src/ref_picker.ts` opens one exact ref. The separate Combined HEADs view in `@model.md` reads two local
 checkouts. Even if both show A1, each checkout contributes its own row.
 
 ## Commits within a log
@@ -51,9 +52,6 @@ is empty. Pin that snapshot, select only the revert below and check that
 the two views diverge. A count of change records is never a line count.
 A missing comparison is different from a verified empty one.
 
-Use `@screen.md` and the [desktop guide][guide] for the source, role limits
+Use `@screen.md` and `@tauri/README.md` for the source, role limits
 and checks. These examples specify what to look for. No application was
 run for this note. Return to `@product.md` for the product routes.
-
-[picker]: https://github.com/agi-friendly/super-git/blob/3753b45f912f2c2c844665be5a64c2f5b3daf2b2/desktop/tauri/web/src/ref_picker.ts#L337-L345
-[guide]: https://github.com/agi-friendly/super-git/blob/3753b45f912f2c2c844665be5a64c2f5b3daf2b2/desktop/tauri/README.md

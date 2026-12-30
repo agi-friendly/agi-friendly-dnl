@@ -42,6 +42,18 @@ These routes describe source at `3753b45`. No build or test was run for this map
 | Does Stage Practice allow commits? | No. `@tauri/StagePractice.command` uses the Writer Lab package with its own profiles. It can stage two eligible Atlas modifications. Check cancellation and `@checks/verify_stage_consent.py`. |
 | Does Work Changes Practice imply ordinary Windows support? | No. `@tauri/WORK-CHANGES.md` covers a separately built reader with two fixed examples. Use `@checks/verify_integration_roles.py` after building the standard and Work Changes packages plus Branch Manager on macOS. |
 
+## Reproduce a draft pin report
+
+Use a disposable profile in Manager Practice. Save a nonblank draft,
+attach two different loaded commits, then repeat the first pin. Check
+that the same draft has two references and the first deadline did not
+move. Edit the message and check again. Discard and recreate it only
+on the fixture. Verify the old pins become unavailable and removable.
+Trace the deadline and duplicate handling in `publish_pin` in
+`@tauri/src/bookmarks/pins.rs`. Compare the cases in the table above.
+
+## Report the result
+
 Record revision, OS, package, launcher, fixture, checks run and skipped cases.
 Hidden writer checks cancel prompts. A native test binary can exercise real
 Git transactions on fixtures. Compare the intended result and unchanged

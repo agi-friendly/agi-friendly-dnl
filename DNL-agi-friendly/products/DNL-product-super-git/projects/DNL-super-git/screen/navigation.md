@@ -89,12 +89,17 @@ Read the scope and bounds in `@tauri/PRIMARY-LOGS.md` and
 
 ### Writer Lab Work History
 
-The Work History section of `@tauri/WRITER-LAB.md` documents the primary
-Writer Lab window's recorded-attempt browser, including recorded-only,
-verified and verification-unavailable outcomes. Filtering a page of up
-to 50 attempts does not read Git. Selecting a record may verify a reachable
-commit or the installed index and its backup. An older record can survive
-even when live verification fails.
+In the primary Writer Lab window, open **Work History** and select
+the attempt. Opening or filtering the current page of up to 50 attempts
+does not read Git. Check the recorded outcome and the evidence separately
+as described in `@tauri/WRITER-LAB.md`.
+
+| Evidence shown | What the reader can conclude |
+| --- | --- |
+| Recorded only | The profile records an attempt. A missing result stays Pending. |
+| Commit verified | The original commit remains reachable from the same checkout. Compare the full ID, parent, tree and patch with the intended change. |
+| Staged index verified | The current index installation and its backup match the recorded operation. |
+| Verification unavailable | The record remains, but the live result could not be confirmed. An intervening commit or index change can cause this. |
 
 History cannot retry, write, roll back or recover an attempt. **Check
 Record** is a separate flow for a matching unresolved attempt. AppKit,

@@ -5,7 +5,7 @@ tags: ["portal-dnl"]
 description:
   - "This document points to repository-local context guides for path mapping and current-user handoff."
 paths:
-  "@paths-md.md": "{@DNL-system}/ai/local-context/paths-md.md"
+  "@paths-json.md": "{@DNL-system}/ai/local-context/paths-json.md"
   "@current-user-md.md": "{@DNL-system}/ai/local-context/current-user-md.md"
 ---
 
@@ -17,7 +17,7 @@ These guides live under `DNL-system` so they can be managed as normal DNL docume
 
 ## Read first
 
-- `@paths-md.md` - how to define and maintain `PATHS.md`
+- `@paths-json.md` - how to define and maintain `PATHS.json`
 - `@current-user-md.md` - how to draft or maintain `CURRENT_USER.md`
 
 ## When to use these docs

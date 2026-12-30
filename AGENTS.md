@@ -5,7 +5,7 @@ paths:
   "@ai-context-loading.md": "{@dnl-root}/DNL-system/ai/context-loading.md"
   "@ai-doc-selection-rules.md": "{@dnl-root}/DNL-system/ai/doc-selection-rules.md"
   "@ai-local-context.md": "{@dnl-root}/DNL-system/ai/local-context/README.md"
-  "@paths-md.md": "{@dnl-root}/DNL-system/ai/local-context/paths-md.md"
+  "@paths-json.md": "{@dnl-root}/DNL-system/ai/local-context/paths-json.md"
   "@current-user-md.md": "{@dnl-root}/DNL-system/ai/local-context/current-user-md.md"
   "@agi-friendly.md": "{@DNL-shared}/README.md"
   "@dnl-example.md": "{@dnl-root}/DNL-example/README.md"
@@ -25,7 +25,7 @@ paths:
 - Read and follow `@dnl-system.md` as the system portal.
 - Use `@ai-context-loading.md` and `@ai-doc-selection-rules.md` to decide which documents to load next.
 - `@ai-local-context.md` when you need repository-local path mapping or current-user handoff.
-- `@paths-md.md` and `@current-user-md.md` if the task depends on local context details.
+- `@paths-json.md` and `@current-user-md.md` if the task depends on local context details.
 - If the task mentions a skill, use `.agents/skills/{skill}/SKILL.md` as the source of truth.
 - Read `@skills-readme.md` and `@multi-agent-skill-guide.md` only when you need the shared skill catalog or wrapper-maintenance rules.
 - Use `@dnl-tooling.md` as the portal for the official tree, query, QA, and maintenance executables under `scripts/dnl`.

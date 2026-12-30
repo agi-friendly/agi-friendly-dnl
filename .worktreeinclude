@@ -1,4 +1,4 @@
 # Copy gitignored local context (paths, current-user) into new worktrees.
-PATHS.md
+PATHS.json
 CURRENT_USER*.md
 CURRENT_WORKING/

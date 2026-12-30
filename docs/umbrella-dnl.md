@@ -40,7 +40,7 @@ source repository paths
 ```
 
 DNL document paths live inside the Umbrella DNL repository.
-Source repository paths usually live outside it and are mapped through `PATHS.md`.
+Source repository paths usually live outside it and are mapped through `PATHS.json`.
 
 The agent starts in the Umbrella DNL, then follows the route:
 
@@ -50,7 +50,7 @@ AGENTS.md
   -> DNL-shared/README.md
   -> products/DNL-product-*/README.md
   -> products/DNL-product-*/projects/DNL-*/README.md
-  -> PATHS.md token
+  -> PATHS.json token
   -> real source repository
 ```
 
@@ -66,7 +66,7 @@ Start with a small but explicit shape:
 workspace-dnl/
   README.md
   AGENTS.md
-  PATHS.md
+  PATHS.json
   dnl-config.toml
   DNL-system/
   .agents/skills/
@@ -96,7 +96,7 @@ A good first Umbrella DNL can be only:
 workspace-dnl/
   README.md
   AGENTS.md
-  PATHS.md
+  PATHS.json
   dnl-config.toml
   DNL-system/
   .agents/skills/
@@ -228,23 +228,25 @@ products/
 The project DNL should not copy every source file.
 It should tell the agent where to start and what to inspect next.
 
-## PATHS.md
+## PATHS.json
 
-`PATHS.md` maps DNL tokens to real local paths.
+`PATHS.json` maps DNL tokens to real local paths.
 
 It is usually local, private, and gitignored.
 
 Example:
 
-```text
-- {@webapp} :: /Users/you/work/platform-webapp
-- {@api-server} :: /Users/you/work/platform-api-server
-- {@database-repo} :: /Users/you/work/platform-database
+```json
+{
+  "webapp": "/home/example/work/platform-webapp",
+  "api-server": "/home/example/work/platform-api-server",
+  "database-repo": "/home/example/work/platform-database"
+}
 ```
 
-The same Umbrella DNL can work on different machines because each person can keep their own `PATHS.md`.
+The same Umbrella DNL can work on different machines because each person can keep their own `PATHS.json`.
 
-Use `PATHS.md` for:
+Use `PATHS.json` for:
 
 - external source repositories
 - local worktrees
@@ -302,7 +304,7 @@ exclude = [".git", "CURRENT_WORKING", "working", ".working-archive", ".repo-hist
 ```
 
 Use `paths.internal` for DNL folders in the Umbrella DNL repository.
-Use `paths.external` and `PATHS.md` for source repositories outside it.
+Use `paths.external` and `PATHS.json` for source repositories outside it.
 
 For the field-by-field reference, read the [dnl-config.toml guide](dnl-config.md).
 
@@ -313,12 +315,14 @@ Worktrees can work well with Umbrella DNL, but they are an advanced local detail
 Keep the public DNL route stable first.
 Then add local tokens when worktrees matter.
 
-Example `PATHS.md`:
+Example `PATHS.json`:
 
-```text
-- {@webapp} :: /Users/you/work/platform-webapp
-- {@webapp-auth-fix} :: /Users/you/work/platform-webapp.worktrees/auth-fix
-- {@api-server} :: /Users/you/work/platform-api-server
+```json
+{
+  "webapp": "/home/example/work/platform-webapp",
+  "webapp-auth-fix": "/home/example/work/platform-webapp.worktrees/auth-fix",
+  "api-server": "/home/example/work/platform-api-server"
+}
 ```
 
 Use worktree tokens when the task depends on a specific checkout.
@@ -339,7 +343,7 @@ DNL-shared/README.md
   -> products/DNL-product-platform/README.md
   -> products/DNL-product-platform/projects/DNL-webapp/README.md
   -> products/DNL-product-platform/projects/DNL-api-server/README.md
-  -> PATHS.md tokens: {@webapp}, {@api-server}
+  -> PATHS.json tokens: {@webapp}, {@api-server}
 ```
 
 Write only enough Markdown to answer that route.
@@ -358,7 +362,7 @@ Use this as a placement guide:
 | `DNL-project-*` or `DNL-<repo>` | one repository or deployable unit |
 | `working/` | active source material, investigation notes, not-yet-promoted design work |
 | `.working-archive/` | completed raw working bundles that should not be default routes |
-| `PATHS.md` | local machine paths and source repository mappings |
+| `PATHS.json` | local machine paths and source repository mappings |
 
 The names can change. The responsibility boundaries matter more than the exact folder names.
 
@@ -384,14 +388,14 @@ Use this convention:
 - Product-level DNL folders use `DNL-product-*`.
 - Project-level DNL folders use `DNL-*`.
 - Source repository tokens do not use the `DNL-` prefix.
-- Real local source paths belong in PATHS.md, not public docs.
+- Real local source paths belong in PATHS.json, not public docs.
 
 Start with one real question:
 <write the first routing question here>
 
 Do not document everything.
 Do not invent source paths.
-If a repository path is missing, say which PATHS.md token is needed.
+If a repository path is missing, say which PATHS.json token is needed.
 ```
 
 ## Common Mistakes
@@ -410,7 +414,7 @@ The product layer is where cross-project knowledge belongs. If several projects 
 
 ### Putting Local Paths In Public Docs
 
-Use `PATHS.md` for machine-specific paths.
+Use `PATHS.json` for machine-specific paths.
 
 ### Treating Working As Current Truth
 

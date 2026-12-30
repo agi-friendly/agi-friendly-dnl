@@ -13,6 +13,7 @@ exclude = [".git", "CURRENT_WORKING", "working", ".working-archive", ".repo-hist
 "DNL-shared" = "DNL-shared"
 
 [paths.external]
+# Example only: "sample-project" = { required = false, validate = "if-defined", remote_url = "https://example.invalid/team/sample-project.git" }
 
 
 [profiles]

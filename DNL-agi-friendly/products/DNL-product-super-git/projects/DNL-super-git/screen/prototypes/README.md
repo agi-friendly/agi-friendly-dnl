@@ -1,15 +1,16 @@
 ---
-name: "Super Git historical desktop prototype"
+name: "Super Git historical desktop prototypes"
 status: "draft"
 tags: ["portal-dnl", "super-git", "screen", "decision"]
 paths:
   "@project.md": "{@DNL-super-git}/README.md"
   "@current-navigation.md": "{@DNL-super-git}/screen/navigation.md"
   "@prototype-html": "{@DNL-super-git}/screen/prototypes/commit-draft-layout.html"
+  "@spaces-html": "{@DNL-super-git}/screen/prototypes/open-tabs-repo-spaces.html"
   "@bookmark-html": "{@DNL-super-git}/screen/prototypes/bookmark-retention.html"
 ---
 
-# Historical desktop prototype
+# Historical desktop prototypes
 
 ## Commit-draft layout study
 
@@ -34,6 +35,23 @@ retention independently of the default for new bookmarks.
 distinction. It shows only durations, not real expiration, clocks or draft
 pins. In particular it does not claim that current draft-pin retention is
 customizable. The same historical, non-executing status applies.
+
+## Open Tabs and Repo Spaces
+
+The December 26–27 design review asked whether naming a space could wait
+until someone had a useful set of folders. In `@spaces-html`, start with
+**Open** or double-click a folder name. Open a second folder, change the
+order, then use **Save Tabs as Repo Space**. Close a tab and reopen the
+saved space to compare membership with the temporary list.
+
+Alternatively, use **+ New space**. Select a linked checkout using the
+feature filter, clear the filter and add a main checkout. Cancel once to
+check that no empty space appears. Try switching spaces while editing a
+draft. Only **Set as Work Target** changes an existing target.
+
+This adaptation uses fictional worktrees and in-memory drafts. It models
+neither restart persistence nor Git operations. No personal settings or
+real repository data are required.
 
 For verified source navigation at the fixed product baseline use
 `@current-navigation.md`; return to `@project.md` for scope and sources.

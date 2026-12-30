@@ -3,6 +3,7 @@ name: "Context loading rules"
 status: "draft"
 tags: ["rule-dnl"]
 paths:
+  "@config": "{@dnl-root}/dnl-config.toml"
   "@entry.md": "{@dnl-root}/AGENTS.md"
   "@system.md": "{@DNL-system}/README.md"
   "@selection.md": "{@DNL-system}/ai/doc-selection-rules.md"
@@ -28,6 +29,15 @@ paths:
    `@evidence.md`. Consult `@local.md` only for local bindings or handoff.
    Keep a documented expectation distinct from what the selected source
    and the executed checks actually show.
+
+## Resolve the next hop
+
+Find the alias in the current document's YAML `paths`. Look up the
+logical root in `@config`. For `[paths.internal]`, start at the DNL
+repository root and append the mapped path and requested suffix. No
+machine binding is needed. For `[paths.external]`, keep the reference
+logical until the task requires source access. Only then consult `@local.md`
+and confirm the selected checkout.
 
 ## When a route fails
 

@@ -41,7 +41,7 @@ Do not put these in `DNL-system/`:
 - local machine paths
 - team-specific exceptions that only apply to one project
 
-Those belong in the project DNL, an umbrella knowledge layer, `PATHS.md`, or a local/current-work file.
+Those belong in the project DNL, an umbrella knowledge layer, `PATHS.json`, or a local/current-work file.
 
 ## Directory Roles
 
@@ -109,7 +109,7 @@ Common files:
 - `output-format.md`: how to structure answers
 - `guardrails.md`: global safety behavior
 - `prompt-playbook.md`: reusable prompting patterns
-- `local-context/`: how to use local files such as `PATHS.md` or `CURRENT_USER.md`
+- `local-context/`: how to use local files such as `PATHS.json` or `CURRENT_USER.md`
 
 Keep these rules general. If only one project needs an exception, write a project-level override instead.
 
@@ -287,7 +287,7 @@ Every deleted route needs a parent route update.
 ### Making hidden local files public
 
 Do not put machine-specific paths or current-user handoff into public `DNL-system/` docs.
-Use `PATHS.md`, `CURRENT_USER.md`, or another local context file.
+Use `PATHS.json`, `CURRENT_USER.md`, or another local context file.
 
 ## Prompt To Customize DNL-system
 

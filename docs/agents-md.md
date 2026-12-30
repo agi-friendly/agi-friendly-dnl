@@ -40,7 +40,7 @@ Use these roles:
 | `DNL/` | Project knowledge for a Small DNL |
 | `products/`, `projects/`, `teams/` | Optional knowledge layers for larger DNL shapes |
 | `.agents/skills/` | Canonical reusable skills and tools |
-| `PATHS.md` | Optional local machine path mapping |
+| `PATHS.json` | Optional local machine path mapping |
 | `CURRENT_USER.md` | Optional current-user or current-work handoff |
 
 The key boundary is simple:
@@ -105,7 +105,7 @@ For Umbrella DNL:
 
 ```md
 - Treat this repository as an umbrella knowledge hub, not a source repository.
-- Use `PATHS.md` for local repository mappings when needed.
+- Use `PATHS.json` for local repository mappings when needed.
 - Route through products, projects, teams, or working notes only after the target layer is clear.
 ```
 
@@ -119,7 +119,7 @@ Good path tokens:
 paths:
   "@dnl-system.md": "{@dnl-root}/DNL-system/README.md"
   "@dnl.md": "{@dnl-root}/DNL/README.md"
-  "@paths-md.md": "{@dnl-root}/DNL-system/ai/local-context/paths-md.md"
+  "@paths-json.md": "{@dnl-root}/DNL-system/ai/local-context/paths-json.md"
 ```
 
 Use path tokens for stable entrypoints. Do not fill `AGENTS.md` with every file in the project.
@@ -238,7 +238,7 @@ Only route to files that exist or clearly explain that the file is optional/loca
 
 ### Mixing local machine paths into AGENTS.md
 
-Keep machine-specific paths in `PATHS.md`. Keep `AGENTS.md` portable.
+Keep machine-specific paths in `PATHS.json`. Keep `AGENTS.md` portable.
 
 ### Duplicating skill instructions
 

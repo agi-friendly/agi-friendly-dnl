@@ -6,7 +6,7 @@ paths:
   "@repo-AGENTS.md": "{@dnl-root}/AGENTS.md"
   "@dnl-system.md": "{@DNL-system}/README.md"
   "@local-context.md": "{@DNL-system}/ai/local-context/README.md"
-  "@paths-md.md": "{@DNL-system}/ai/local-context/paths-md.md"
+  "@paths-json.md": "{@DNL-system}/ai/local-context/paths-json.md"
   "@current-user-md.md": "{@DNL-system}/ai/local-context/current-user-md.md"
   "@dnl-builder.md": "{@DNL-system}/authoring/README.md"
   "@markdown-rule.md": "{@DNL-system}/authoring/rules/markdown-rule.md"
@@ -70,7 +70,7 @@ Default flow:
 ### Repository-local context
 
 - `@local-context.md`
-- `@paths-md.md`
+- `@paths-json.md`
 - `@current-user-md.md`
 
 ### Optional domain layers

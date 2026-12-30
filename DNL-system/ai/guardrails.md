@@ -37,7 +37,7 @@ When they conflict with a lower-level document, these rules win unless a higher-
 
 ### 5. Path guessing
 
-- Do not invent file paths or folders that are not present in the repository or `PATHS.md`.
+- Do not invent file paths or folders that are not present in the repository or `PATHS.json`.
 - Only refer to paths that are already documented or observable in the tree.
 
 ## Restricted behaviors

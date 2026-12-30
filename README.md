@@ -127,7 +127,7 @@ Start with the shape that matches where your knowledge lives.
 
 Small DNL is the fastest way to begin. Add one project route root, such as `DNL/README.md`, and grow from there.
 
-Umbrella DNL is for cross-repository work. The agent starts in the DNL repository, follows product or project routes, then uses `PATHS.md` tokens to reach real source repositories.
+Umbrella DNL is for cross-repository work. The agent starts in the DNL repository, follows product or project routes, then uses `PATHS.json` tokens to reach real source repositories.
 
 Read more:
 
@@ -170,7 +170,7 @@ At its largest, it can be an umbrella knowledge repository that routes across ma
 
 ```text
 README.md
-PATHS.md
+PATHS.json
 DNL-system/
 DNL-shared/
 products/
@@ -211,7 +211,7 @@ DNL is for a different job:
 - Project and domain maps
 - Stable handoff notes
 - Runbooks and code pointers
-- Local path mapping through `PATHS.md`
+- Local path mapping through `PATHS.json`
 - Work lifecycle from `working/` source material to reusable DNL knowledge
 
 A useful shorthand:

@@ -1,5 +1,7 @@
 # DNL related files
-PATHS.md
+PATHS.json
+# Keep earlier local path-map backups private during migration.
+/PATHS.m[d]
 CURRENT_USER*.md
 
 # IDE related files

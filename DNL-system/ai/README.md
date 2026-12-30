@@ -9,7 +9,7 @@ paths:
   "@guardrails.md": "guardrails.md"
   "@prompt-playbook.md": "prompt-playbook.md"
   "@local-context.md": "{@DNL-system}/ai/local-context/README.md"
-  "@paths-md.md": "{@DNL-system}/ai/local-context/paths-md.md"
+  "@paths-json.md": "{@DNL-system}/ai/local-context/paths-json.md"
   "@current-user-md.md": "{@DNL-system}/ai/local-context/current-user-md.md"
   "@dnl-builder.md": "{@DNL-system}/authoring/README.md"
   "@dnl-authoring-playbook.md": "{@DNL-system}/authoring/dnl-authoring-playbook.md"
@@ -42,7 +42,7 @@ The root `AGENTS.md` is the default AI entrypoint. Check automatic loading for t
 Repository-local path and user handoff notes live under `ai/local-context/`.
 
 - `@local-context.md`
-- `@paths-md.md`
+- `@paths-json.md`
 - `@current-user-md.md`
 
 ## DNL authoring route

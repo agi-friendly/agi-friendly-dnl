@@ -90,7 +90,7 @@ If your existing project already has another canonical skill folder, read the [S
 
 ### 4. `scripts/dnl/`
 
-Keep the executable scripts, Python modules and command guides together. Use Python 3.11+ from the repository root.
+Keep the executable scripts, Python modules and command guides together. Use Python 3.9+ from the repository root.
 
 ### 5. `AGENTS.md`
 

@@ -21,7 +21,7 @@ or a repository with no common ancestor.
 | Local knowledge roots such as `DNL/`, `DNL-shared/` and `products/` | Workspace-owned. Compare these paths with the pre-merge tree even after an automatic merge. |
 | `working/`, `.working-archive/`, `.repo-history/` | Preserve local bundles, catalogs and history. Merge README instructions, guide and templates independently. The workflow still links to `.repo-history/GUIDE.md`. |
 | `.gitignore`, `.fdignore`, `.worktreeinclude`, `CURRENT_WORKING/{.gitignore,.fdignore}` | Merge local ignore, discovery and worktree copy rules deliberately. Check what a new checkout can see. |
-| `PATHS.md`, `CURRENT_USER*.md`, scratch files in `CURRENT_WORKING/` | Local only. Keep them outside commits. A clean Git status can hide these files. |
+| `PATHS.json`, `CURRENT_USER*.md`, scratch files in `CURRENT_WORKING/` | Local only. Keep them outside commits. A clean Git status can hide these files. |
 | `.agents/skills/dnl-query/{tag-index,link-index}/`, `.agents/skills/dnl-builder/reports/`, local caches and vendor folders | Regenerate locally. Never resolve a merge by committing generated state. |
 
 In a public workspace, record shareable goals, reasons and status even for
@@ -97,7 +97,7 @@ and check that `git ls-files -u` is empty before continuing.
 
 ## Verify before committing
 
-Use Git and Python 3.11+ at the repository root. Run the suite where the starter
+Use Git and Python 3.9+ at the repository root. Run the suite where the starter
 tests are installed. Substitute a real local portal for the example when needed.
 
 ```sh

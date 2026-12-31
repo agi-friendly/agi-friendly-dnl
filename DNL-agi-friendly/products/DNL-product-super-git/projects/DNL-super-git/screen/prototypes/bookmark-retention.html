@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Super Git — historical bookmark retention prototype</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.5 system-ui,sans-serif;--bg:#f8fafc;--panel:#fff;--line:#cbd5e1;--ink:#172033;--muted:#52627b;--accent:#12469d;--selected:#e4efff}
+@media(prefers-color-scheme:dark){:root{--bg:#171b25;--panel:#212937;--line:#46546a;--ink:#eef2fa;--muted:#b5c2d4;--accent:#a3c7ff;--selected:#304766}}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--ink)}.shell{max-width:760px;margin:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}header,.bar,.editor,footer{padding:14px 18px;border-bottom:1px solid var(--line)}h1,h2,p{margin:0 0 8px}h1{font-size:20px}h2{font-size:16px}.note,.meta{color:var(--muted);font-size:13px}.label{font-weight:650;color:var(--accent)}
+.toolbar,.choices{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar{justify-content:space-between}.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 18px}.row p{margin:0}.row .id{font-size:12px;color:var(--muted)}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer}button[aria-pressed=true]{background:var(--selected);border-color:var(--accent)}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button:disabled{opacity:.55;cursor:default}.editor{background:var(--bg)}.choices{margin:10px 0}.default-check{display:flex;gap:8px;align-items:center;margin:12px 0}.default-check input{width:18px;height:18px}footer{border-bottom:0}[hidden]{display:none!important}@media(max-width:520px){body{padding:10px}.row{grid-template-columns:minmax(0,1fr) auto}.row .period{grid-column:2}.row button{padding:7px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+<p class="label">Historical design prototype · 2026-12-27 · Fictional data only</p>
+<h1>Super Git — bookmark retention study</h1>
+<p class="note">Not a real app or actual screen evidence. This mock demonstrates the distinction between changing one bookmark and changing the default for future bookmarks. It does not simulate clock expiry, Git, or draft pins. No storage or transmission; reload to reset.</p>
+</header>
+<div class="bar toolbar"><h2>Atlas · Mock history</h2><p>Default for new bookmarks: <strong id="default">24 hours</strong></p></div>
+<section id="rows" aria-label="Fictional commits"></section>
+<section class="editor" id="editor" aria-label="Edit one mock bookmark" hidden>
+<h2>Change retention for <span id="item-label"></span></h2>
+<div id="choices" class="choices" role="group" aria-label="Choose retention period"></div>
+<label class="default-check"><input id="use-default" type="checkbox"> Use this duration for future bookmarks too</label>
+<div class="toolbar">
+<button type="button" id="cancel">Cancel</button>
+<button type="button" id="apply">Apply to this bookmark</button>
+</div>
+</section>
+<footer class="note" id="status" role="status">No bookmarks yet. Save one to explore the retention options.</footer>
+</main>
+<script>
+"use strict";
+(() => {
+ const q=id=>document.getElementById(id);
+ const commits=[
+  {id:"demo-B01",title:"Clarify the example title"},
+  {id:"demo-B02",title:"Add a fictional welcome note"},
+  {id:"demo-B03",title:"Sort sample entries"},
+  {id:"demo-B04",title:"Document the sample list"}
+ ];
+ const periods=["24 hours","3 days","7 days","30 days","Keep forever"];
+ let saved=commits.map(()=>null), futureDefault=0, editing=null, choice=0;
+ function node(tag,cls,text=""){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;return el;}
+ function render(){
+  q("default").textContent=periods[futureDefault];
+  q("rows").replaceChildren();
+  commits.forEach((entry,i)=>{
+   const row=node("article","row"), title=node("div","");
+   title.append(node("p","id",entry.id),node("p","",entry.title));
+   const toggle=node("button","",saved[i]===null?"Bookmark":"Remove");toggle.type="button";toggle.id="bookmark-"+i;toggle.setAttribute("aria-pressed",String(saved[i]!==null));toggle.setAttribute("aria-label",(saved[i]===null?"Bookmark ":"Remove bookmark for ")+entry.title);
+   toggle.addEventListener("click",()=>{
+    editing=null;
+    if(saved[i]===null){saved[i]=futureDefault;q("status").textContent="Saved "+entry.id+" for "+periods[futureDefault]+".";}
+    else{saved[i]=null;q("status").textContent="Removed "+entry.id+".";}
+    render();q("bookmark-"+i).focus();
+   });
+   const edit=node("button","period",saved[i]===null?"Not saved":periods[saved[i]]);edit.type="button";edit.id="period-"+i;edit.disabled=saved[i]===null;edit.setAttribute("aria-label","Change retention for "+entry.title);
+   edit.addEventListener("click",()=>{
+    editing=i;choice=saved[i];q("use-default").checked=false;render();q("choice-"+choice).focus();
+   });
+   row.append(title,toggle,edit);q("rows").append(row);
+  });
+  q("editor").hidden=editing===null;
+  q("choices").replaceChildren();
+  if(editing===null)return;
+  q("item-label").textContent=commits[editing].id;
+  periods.forEach((period,i)=>{
+   const b=node("button","",period);b.type="button";b.id="choice-"+i;b.setAttribute("aria-pressed",String(i===choice));
+   b.addEventListener("click",()=>{choice=i;render();q("choice-"+i).focus();});
+   q("choices").append(b);
+  });
+ }
+ function finish(apply){
+  if(editing===null)return;
+  const i=editing;
+  if(apply){
+   saved[i]=choice;
+   if(q("use-default").checked){futureDefault=choice;q("status").textContent="Updated this bookmark and the default for future bookmarks.";}
+   else q("status").textContent="Updated only this bookmark. The future default is unchanged.";
+  }else q("status").textContent="No retention changes applied.";
+  editing=null;render();q("period-"+i).focus();
+ }
+ q("cancel").addEventListener("click",()=>finish(false));
+ q("apply").addEventListener("click",()=>finish(true));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&editing!==null){e.preventDefault();finish(false);}});
+ render();
+})();
+</script>
+</body>
+</html>

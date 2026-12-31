@@ -23,9 +23,9 @@ status or cursor. Treat the evidence list as complete for this exercise.
 
 ## Evidence to read
 
-Use AGI-Friendly DNL at `72aeb6c` for the [map](../../DNL-shared/products/map.md),
-[catalogue decisions](../../DNL-shared/products/catalogue-decisions.md) and
-[website checklist](../../DNL-shared/runbooks/website-product-status.md).
+Use AGI-Friendly DNL at `72aeb6c` for the [map at the pinned revision](https://github.com/agi-friendly/agi-friendly-dnl/blob/72aeb6c67fb50652ea6e1f25cbb05bf931a8adc1/DNL-shared/products/map.md),
+[catalogue decisions at the pinned revision](https://github.com/agi-friendly/agi-friendly-dnl/blob/72aeb6c67fb50652ea6e1f25cbb05bf931a8adc1/DNL-shared/products/catalogue-decisions.md) and
+[website checklist at the pinned revision](https://github.com/agi-friendly/agi-friendly-dnl/blob/72aeb6c67fb50652ea6e1f25cbb05bf931a8adc1/DNL-shared/runbooks/website-product-status.md).
 
 Use the public Hankan repository at [03ba478](https://github.com/agi-friendly/hankan/tree/03ba478a2ad62b2fc99b493ad056178c279811a1).
 Start with the [user guide](https://github.com/agi-friendly/hankan/blob/03ba478a2ad62b2fc99b493ad056178c279811a1/README.md#L3-L67).
@@ -36,3 +36,5 @@ and `CaptureAnnotation.swift` (936–1002, 1499). Check `ScreenCapture.swift`
 
 Compare the [earlier editor](https://github.com/agi-friendly/hankan/blob/42b3d43f6f110fd15ae77ec85e6a3fa4bb363ab4/Sources/CaptureAnnotation.swift#L251-L253)
 with `Sources/LiveTranslation.swift` (62–66) at the same revision `42b3d43`.
+
+The structural candidate routes future Hankan navigation through the [Hankan product](../../DNL-agi-friendly/products/DNL-product-hankan/README.md). The pinned evidence above and the unanswered exercise are unchanged; no batch is accepted and the cursor remains start.

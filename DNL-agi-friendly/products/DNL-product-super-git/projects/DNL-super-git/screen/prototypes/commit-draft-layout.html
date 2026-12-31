@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Super Git — historical commit-draft layout prototype</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.5 system-ui,sans-serif;--bg:#f8fafc;--panel:#fff;--line:#cbd5e1;--ink:#172033;--muted:#52627b;--accent:#12469d;--selected:#e4efff;--red:#9f2929;--green:#126345}
+@media(prefers-color-scheme:dark){:root{--bg:#171b25;--panel:#212937;--line:#46546a;--ink:#eef2fa;--muted:#b5c2d4;--accent:#a3c7ff;--selected:#304766;--red:#ffa8a8;--green:#8cddb6}}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--ink)}.shell{max-width:1080px;margin:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+header,footer,.bar,.target{padding:14px 18px;border-bottom:1px solid var(--line)}h1,h2,h3,p{margin:0 0 8px}h1{font-size:21px}h2{font-size:16px}h3{font-size:14px}.note,.meta{color:var(--muted);font-size:13px}.label{font-weight:650;color:var(--accent)}.toolbar,.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar{justify-content:space-between}
+button,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px}button{padding:6px 10px;cursor:pointer}button[aria-pressed=true]{background:var(--selected);border-color:var(--accent)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button:disabled{opacity:.55;cursor:default}
+.layout{display:grid;grid-template-columns:minmax(0,1fr)}.layout.right{grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr)}.history,.draft{min-width:0}.draft{border-top:1px solid var(--line)}.layout.right .draft{border-top:0;border-left:1px solid var(--line)}.body{padding:14px 18px}.rows{display:grid;gap:5px}.row{display:grid;width:100%;grid-template-columns:20px 75px minmax(0,1fr);gap:8px;text-align:left;align-items:center}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);justify-self:center}.badge{font-size:12px;font-weight:650;color:var(--accent)}.detail{padding:12px 18px;border-top:1px solid var(--line)}.files{display:grid;gap:4px;margin-bottom:14px}.files label{display:flex;gap:8px;align-items:center}.files input{width:18px;height:18px}textarea{width:100%;padding:8px;resize:vertical}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}.pins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 18px;border-top:1px solid var(--line)}.pin{border:1px solid var(--line);border-radius:8px;padding:10px}.remove{color:var(--red)}.add{color:var(--green)}[hidden]{display:none!important}footer{border-bottom:0}.status{font-size:13px;color:var(--muted)}
+@media(max-width:730px){body{padding:10px}.layout.right{grid-template-columns:1fr}.layout.right .draft{border-left:0;border-top:1px solid var(--line)}.pins{grid-template-columns:1fr}.row{grid-template-columns:18px 65px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<p class="label">Historical design prototype · 2026-12-25 · Fictional data only</p>
+<h1>Super Git — commit-draft layout study</h1>
+<p class="note">Not the current app or an actual screen capture. This mock does not run Git, access repositories, send data or save state. Reload to reset.</p>
+<div class="toolbar">
+<span>Draft panel position</span>
+<div class="controls" role="group" aria-label="Draft panel position">
+<button id="bottom" type="button" aria-pressed="true">Bottom</button><button id="right" type="button" aria-pressed="false">Right</button>
+</div>
+</div>
+</header>
+<main id="layout" class="layout">
+<section class="history" aria-label="Mock log">
+<div class="bar"><h2>Viewed log</h2><div class="controls" role="group" aria-label="Filter viewed repository">
+<button data-filter="Atlas" aria-pressed="true" type="button">Atlas</button>
+<button data-filter="Harbor" aria-pressed="false" type="button">Harbor</button>
+<button data-filter="Guide" aria-pressed="false" type="button">Guide</button>
+<button data-filter="All" aria-pressed="false" type="button">All</button>
+</div></div>
+<div id="rows" class="body rows" aria-label="Fictional commits"></div>
+<article class="detail" aria-live="polite"><p class="meta" id="selected-meta"></p><h3 id="selected-title"></h3><p id="selected-file"></p><button type="button" id="pin">Pin sample diff</button></article>
+</section>
+<section class="draft" aria-label="Mock commit draft">
+<div class="target"><h2>Pinned commit target</h2><p class="label">Atlas · feature/sample-notes</p><p class="note">Changing the viewed log does not change this target.</p></div>
+<div class="body">
+<h3>Files to include in the mock draft</h3>
+<div class="files">
+<label><input type="checkbox" checked> NoteList.txt</label>
+<label><input type="checkbox" checked> sample-check.txt</label>
+<label><input type="checkbox"> Welcome.txt</label>
+</div>
+<label for="message">Commit message (mock only)</label>
+<textarea id="message" rows="3" maxlength="600" autocomplete="off" spellcheck="false">Keep the example notes in a stable order</textarea>
+<p id="count" class="meta" role="status"></p>
+<button type="button" id="preview" aria-expanded="false">Preview draft</button>
+<pre id="review" hidden aria-live="polite"></pre>
+</div>
+</section>
+</main>
+<section id="pins" class="pins" aria-label="Pinned fictional diffs" hidden></section>
+<footer class="status" id="status" role="status"></footer>
+</div>
+<script>
+"use strict";
+(() => {
+ const q = id => document.getElementById(id);
+ const data = [
+  {repo:"Atlas",id:"demo-A03",title:"Clarify the sample note list",file:"NoteList.txt",before:"sort: title",after:"sort: position"},
+  {repo:"Harbor",id:"demo-H02",title:"Document a sample collection",file:"Collection.txt",before:"items: two",after:"items: three"},
+  {repo:"Guide",id:"demo-G01",title:"Add a fictional setup example",file:"QuickStart.txt",before:"step: begin",after:"step: choose a sample"},
+  {repo:"Atlas",id:"demo-A02",title:"Add a welcome message",file:"Welcome.txt",before:"Hello",after:"Welcome to the demo"},
+  {repo:"Harbor",id:"demo-H01",title:"Rename a sample heading",file:"Heading.txt",before:"Old heading",after:"New heading"},
+  {repo:"Atlas",id:"demo-A01",title:"Check the example count",file:"sample-check.txt",before:"expected: 2",after:"expected: 3"}
+ ];
+ const state={filter:"Atlas",selected:0,side:false,pins:[]};
+ const filters=Array.from(document.querySelectorAll("[data-filter]"));
+ const checks=Array.from(document.querySelectorAll(".files input"));
+ function element(tag, cls, text=""){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;return el;}
+ function render(){
+  q("layout").classList.toggle("right",state.side);
+  q("bottom").setAttribute("aria-pressed",String(!state.side));
+  q("right").setAttribute("aria-pressed",String(state.side));
+  filters.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===state.filter)));
+  const visible=data.map((entry,index)=>({entry,index})).filter(({entry})=>state.filter==="All"||entry.repo===state.filter);
+  if(!visible.some(({index})=>index===state.selected))state.selected=visible[0].index;
+  q("rows").replaceChildren();
+  visible.forEach(({entry,index})=>{
+   const b=element("button","row");b.type="button";b.id="demo-row-"+index;
+   b.setAttribute("aria-pressed",String(state.selected===index));
+   const dot=element("span","dot");dot.setAttribute("aria-hidden","true");
+   b.append(dot,element("span","badge",entry.repo),element("span","",entry.title));
+   b.addEventListener("click",()=>{state.selected=index;render();q("demo-row-"+index).focus();});
+   q("rows").append(b);
+  });
+  const choice=data[state.selected];
+  q("selected-meta").textContent=choice.repo+" · "+choice.id;
+  q("selected-title").textContent=choice.title;
+  q("selected-file").textContent=choice.file;
+  const isPinned=state.pins.includes(state.selected);
+  q("pin").textContent=isPinned?"Unpin sample diff":"Pin sample diff";
+  q("pin").disabled=state.pins.length>=2&&!isPinned;
+  q("pins").replaceChildren();q("pins").hidden=state.pins.length===0;
+  state.pins.forEach(index=>{
+   const entry=data[index], box=element("article","pin");
+   const close=element("button","","Close");close.type="button";close.setAttribute("aria-label","Close "+entry.file+" sample diff");
+   close.addEventListener("click",()=>{state.pins=state.pins.filter(i=>i!==index);render();q("pin").focus();});
+   box.append(element("h3","",entry.repo+" · "+entry.file),element("p","meta",entry.id),element("pre","remove","− "+entry.before),element("pre","add","+ "+entry.after),close);
+   q("pins").append(box);
+  });
+  q("status").textContent="Viewing "+state.filter+" / Pinned target: Atlas · feature/sample-notes. Fictional data only.";
+ }
+ function updateDraft(){
+  const chosen=checks.filter(c=>c.checked).map(c=>c.parentElement.textContent.trim());
+  const msg=q("message").value.trim();
+  q("count").textContent=chosen.length+" of 3 example files selected";
+  q("preview").disabled=!chosen.length||!msg;
+  if(q("preview").disabled)q("review").hidden=true;
+  q("preview").textContent=q("review").hidden?"Preview draft":"Hide preview";
+  q("preview").setAttribute("aria-expanded",String(!q("review").hidden));
+  q("review").textContent="Mock target: Atlas · feature/sample-notes\nFiles: "+chosen.join(", ")+"\nMessage: "+msg;
+ }
+ q("bottom").addEventListener("click",()=>{state.side=false;render();});
+ q("right").addEventListener("click",()=>{state.side=true;render();});
+ filters.forEach(b=>b.addEventListener("click",()=>{state.filter=b.dataset.filter;render();}));
+ q("pin").addEventListener("click",()=>{const i=state.selected;if(state.pins.includes(i))state.pins=state.pins.filter(p=>p!==i);else if(state.pins.length<2)state.pins.push(i);render();});
+ checks.forEach(c=>c.addEventListener("change",updateDraft));
+ q("message").addEventListener("input",updateDraft);
+ q("preview").addEventListener("click",()=>{q("review").hidden=!q("review").hidden;updateDraft();});
+ render();updateDraft();
+})();
+</script>
+</body>
+</html>

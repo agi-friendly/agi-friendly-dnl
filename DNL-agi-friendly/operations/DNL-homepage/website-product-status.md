@@ -1,6 +1,6 @@
 ---
 name: "Update a product's status on the website"
-status: "active"
+status: "draft"
 tags: ["runbook-dnl", "agi-friendly", "website", "products"]
 paths: {}
 ---
